@@ -746,6 +746,7 @@ function build(): Guide[] {
       ],
       howWeChose: `Every pub and bar in the guide with a BN3 postcode is included, ranked by Google rating weighted by review count.`,
       faqs: [{ q: 'How many pubs are there in Hove?', a: `This guide lists ${hove.length} pubs and bars with a Hove (BN3) address, including ${names(hove)}. ${hove.filter((p) => has(p, 'dogFriendly')).length} say dogs are welcome and ${hove.filter((p) => has(p, 'sundayRoast')).length} serve Sunday roasts, according to their websites.` }],
+      links: [{ href: '/blog/portslade-pubs', label: 'Portslade pubs' }],
       related: ['pubs-in-brighton', 'brighton-beach-bars', 'sunday-roast-brighton', 'dog-friendly-pubs-brighton', 'craft-beer-brighton'],
     },
   ];

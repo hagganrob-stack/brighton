@@ -56,6 +56,9 @@ export interface Area {
   name: string;
   lat: number;
   lng: number;
+  /** "downs": villages outside Brighton & Hove. Their pubs get pages but stay out of city lists and counts. */
+  region?: 'downs';
+  points?: { name: string; lat: number; lng: number }[];
 }
 
 export interface PageOverride {
@@ -63,8 +66,14 @@ export interface PageOverride {
   description?: string;
 }
 
-export const pubs = (pubsJson as unknown as Pub[]).slice().sort((a, b) => a.name.localeCompare(b.name));
-export const areas = (areasJson as Area[]).filter((a) => pubs.some((p) => p.area === a.slug));
+const ALL_AREAS = areasJson as Area[];
+const DOWNS = new Set(ALL_AREAS.filter((a) => a.region === 'downs').map((a) => a.slug));
+/** Every pub with a page, including the South Downs villages outside the city. */
+export const allPubs = (pubsJson as unknown as Pub[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+/** Pubs in Brighton & Hove: everything the city guides, counts and maps use. */
+export const pubs = allPubs.filter((p) => !DOWNS.has(p.area));
+export const areas = ALL_AREAS.filter((a) => !DOWNS.has(a.slug) && pubs.some((p) => p.area === a.slug));
+export const isDowns = (p: Pub) => DOWNS.has(p.area);
 const overrides = overridesJson as Record<string, PageOverride>;
 
 export function override(path: string): PageOverride {
@@ -102,7 +111,7 @@ export const FEATURE_ORDER = Object.keys(FEATURE_LABELS) as FeatureKey[];
 export const MIN_COMBO = 3;
 
 export function getPub(slug: string) {
-  return pubs.find((p) => p.slug === slug);
+  return allPubs.find((p) => p.slug === slug);
 }
 export function getArea(slug: string) {
   return areas.find((a) => a.slug === slug);
@@ -111,7 +120,13 @@ export function getRoundup(slug: string) {
   return ROUNDUPS.find((r) => r.slug === slug);
 }
 export function areaName(slug: string) {
-  return getArea(slug)?.name ?? slug;
+  return ALL_AREAS.find((a) => a.slug === slug)?.name ?? slug;
+}
+/** Where a pub is, for prose and titles: the nearest village for village areas, otherwise the area name. */
+export function placeName(p: Pub) {
+  const a = ALL_AREAS.find((x) => x.slug === p.area);
+  if (!a?.points) return areaName(p.area);
+  return a.points.map((pt) => ({ n: pt.name, d: (pt.lat - p.lat) ** 2 + (pt.lng - p.lng) ** 2 })).sort((x, y) => x.d - y.d)[0].n;
 }
 export function pubsInArea(area: string) {
   return rank(pubs.filter((p) => p.area === area));
@@ -158,7 +173,13 @@ export function yesFeatures(p: Pub): FeatureKey[] {
 export function addressLines(p: Pub) {
   const parts = (p.address || '').split(',').map((s) => s.trim()).filter(Boolean);
   const street = p.street || parts[0] || '';
-  const town = /\bhove\b/i.test(parts.slice(1).join(' ')) && p.postcode?.startsWith('BN3') ? 'Hove' : 'Brighton';
+  const town = DOWNS.has(p.area)
+    ? placeName(p)
+    : p.postcode?.startsWith('BN41')
+      ? 'Portslade'
+      : /\bhove\b/i.test(parts.slice(1).join(' ')) && p.postcode?.startsWith('BN3')
+        ? 'Hove'
+        : 'Brighton';
   return { street, town, postcode: p.postcode || '' };
 }
 
@@ -188,7 +209,7 @@ export const AREA_GUIDE: Record<string, string> = {
   hove: '/pubs-and-bars-in-hove',
 };
 export const roundupPath = (slug: string) => ROUNDUP_GUIDE[slug] ?? `/best/${slug}`;
-export const areaPath = (slug: string) => AREA_GUIDE[slug] ?? `/areas/${slug}`;
+export const areaPath = (slug: string) => (DOWNS.has(slug) ? '/blog/south-downs-pubs' : AREA_GUIDE[slug] ?? `/areas/${slug}`);
 
 const STREET_ABBR: Record<string, string> = { St: 'Street', Rd: 'Road', Ave: 'Avenue', Pl: 'Place', Sq: 'Square', Terr: 'Terrace', Ter: 'Terrace', Ln: 'Lane', Dr: 'Drive', Gdns: 'Gardens', Pde: 'Parade', Cres: 'Crescent', Gr: 'Grove' };
 /** "10 Ship St" -> "Ship Street" (for prose). */

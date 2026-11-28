@@ -23,13 +23,19 @@ export function haversineKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// Areas outside the city (region "downs") are villages: they can list several search points and use a tighter radius.
+export const searchPoints = (a) => a.points || [{ name: a.name, lat: a.lat, lng: a.lng }];
+
 export function assignArea({ lat, lng, address }) {
   if (address && SEAFRONT_STREETS.test(address)) return 'seafront';
   let best = null;
   for (const a of AREAS) {
     if (a.slug === 'seafront') continue;
-    const d = haversineKm({ lat, lng }, a);
-    if (!best || d < best.d) best = { slug: a.slug, d };
+    for (const pt of searchPoints(a)) {
+      const d = haversineKm({ lat, lng }, pt);
+      const max = a.maxKm ?? MAX_KM;
+      if (d <= max && (!best || d < best.d)) best = { slug: a.slug, d };
+    }
   }
-  return best && best.d <= MAX_KM ? best.slug : null;
+  return best ? best.slug : null;
 }

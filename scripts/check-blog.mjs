@@ -5,9 +5,13 @@ import path from 'node:path';
 import { parse } from 'yaml';
 
 const pubs = JSON.parse(fs.readFileSync('data/pubs.json', 'utf8'));
-const bySlug = Object.fromEntries(pubs.map((p) => [p.slug, p]));
+const venues = JSON.parse(fs.readFileSync('data/venues.json', 'utf8')).venues;
+const bySlug = Object.fromEntries([...pubs, ...venues].map((p) => [p.slug, p]));
+const isVenue = new Set(venues.map((v) => v.slug));
 // Same weighting as lib/data.ts score(): rating shrunk towards the mean with a 50-review prior.
-const rated = pubs.filter((p) => p.rating != null);
+const downs = new Set(JSON.parse(fs.readFileSync('data/areas.json', 'utf8')).filter((a) => a.region === 'downs').map((a) => a.slug));
+// lib/data.ts averages over city pubs only.
+const rated = pubs.filter((p) => p.rating != null && !downs.has(p.area));
 const mean = rated.reduce((s, p) => s + p.rating, 0) / rated.length;
 const score = (p) => {
   if (p.rating == null) return 0;
@@ -66,13 +70,13 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).sort())
   const sections = body.split(/^## /m);
   const all = [];
   for (const sec of sections) {
-    const list = [...sec.matchAll(/<Pub slug="([^"]+)"\s*\/>/g)].map((x) => x[1]);
+    const list = [...sec.matchAll(/<(?:Pub|Venue) slug="([^"]+)"\s*\/>/g)].map((x) => x[1]);
     for (const s of list) if (!bySlug[s]) fail(slug, `unknown pub ${s}`);
     const scores = list.filter((s) => bySlug[s]).map((s) => score(bySlug[s]));
     for (let i = 1; i < scores.length; i++) if (scores[i] > scores[i - 1] + 1e-9) fail(slug, `pubs out of ranking order in section "${sec.split('\n')[0]}" (${list[i - 1]} before ${list[i]})`);
     all.push(...list);
     // Each pub's paragraph(s) run until the next <Pub/> or the end of the section.
-    const parts = sec.split(/<Pub slug="[^"]+"\s*\/>/).slice(1);
+    const parts = sec.split(/<(?:Pub|Venue) slug="[^"]+"\s*\/>/).slice(1);
     parts.forEach((txt, i) => {
       if (!/\]\(https?:\/\//.test(txt) && !/\]\(\/pubs\//.test(txt)) fail(slug, `no source link for ${list[i]}`);
     });
@@ -83,7 +87,7 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).sort())
   const internal = [...body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((x) => x[1]);
   const guideLinks = new Set(internal.filter((h) => !h.startsWith('/pubs/')));
   if (guideLinks.size < 3) fail(slug, `only ${guideLinks.size} internal guide/area links`);
-  for (const h of [...internal, ...all.map((s) => `/pubs/${s}`)]) if (!resolves(h)) fail(slug, `broken internal link ${h}`);
+  for (const h of [...internal, ...all.filter((s) => !isVenue.has(s)).map((s) => `/pubs/${s}`)]) if (!resolves(h)) fail(slug, `broken internal link ${h}`);
 
   console.log(`${failures ? '' : '✓'} ${slug}: ${words.length} words, ${all.length} pubs, ${guideLinks.size} guide links, title ${fm.title.length}, desc ${fm.description.length}`);
 }

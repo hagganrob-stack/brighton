@@ -4,7 +4,7 @@
 // Raw responses are cached in data/raw/ (git-ignored) so re-runs cost no searches.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { AREAS, assignArea } from './lib/areas.mjs';
+import { AREAS, assignArea, searchPoints } from './lib/areas.mjs';
 import { slugify, extractPostcode, readJson, writeJson } from './lib/util.mjs';
 
 const KEY = process.env.SERPAPI_KEY;
@@ -52,7 +52,7 @@ async function search(area, q, start) {
     engine: 'google_maps',
     type: 'search',
     q,
-    ll: `@${area.lat},${area.lng},16z`,
+    ll: `@${area.lat},${area.lng},${area.zoom || 16}z`,
     hl: 'en',
     gl: 'uk',
     start: String(start),
@@ -96,11 +96,17 @@ async function main() {
   const byId = new Map();
   const rejected = new Map();
 
-  for (const area of AREAS) {
-    console.log(`Area: ${area.name}`);
-    for (const [q, pages] of QUERIES) {
+  // City areas: the full pub + bar sweep. Village areas: one "pub" search per village point, zoomed out a little.
+  const sweeps = AREAS.flatMap((area) =>
+    area.region === 'downs'
+      ? searchPoints(area).map((pt) => ({ area, centre: { ...pt, slug: area.points ? `${area.slug}-${slugify(pt.name)}` : area.slug, zoom: 15 }, queries: [['pub', 1]] }))
+      : [{ area, centre: area, queries: QUERIES }],
+  );
+  for (const { area, centre, queries } of sweeps) {
+    console.log(`Area: ${area.name}${centre.name !== area.name ? ` (${centre.name})` : ''}`);
+    for (const [q, pages] of queries) {
       for (let p = 0; p < pages; p++) {
-        const data = await search(area, q, p * 20);
+        const data = await search(centre, q, p * 20);
         const results = data.local_results || [];
         for (const r of results) {
           if (!r.place_id || byId.has(r.place_id)) continue;
@@ -109,11 +115,16 @@ async function main() {
             continue;
           }
           const pub = toPub(r);
-          if (!/^BN[123]\b/.test(pub.postcode || '')) {
+          // City: Brighton & Hove postcodes (BN1-3, BN41 Portslade). Villages: assigned by distance below.
+          if (area.region !== 'downs' && !/^BN(1|2|3|41)\b/.test(pub.postcode || '')) {
             rejected.set(r.place_id, `${r.title} [postcode ${pub.postcode}]`);
             continue;
           }
           pub.area = assignArea(pub);
+          // Portslade means a BN41 postcode; anything else near its centre is Hove.
+          if (pub.area === 'portslade' && !/^BN41\b/.test(pub.postcode || '')) pub.area = 'hove';
+          // A village search can turn up city pubs on the edge of the map: those belong to the city sweeps.
+          if (area.region === 'downs' && pub.area !== area.slug) continue;
           if (!pub.area) {
             rejected.set(r.place_id, `${r.title} [outside areas]`);
             continue;

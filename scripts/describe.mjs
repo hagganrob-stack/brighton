@@ -170,15 +170,21 @@ function describe(pub, all, stats) {
   const areaCount = all.filter((p) => p.area === pub.area).length;
 
   const intro = [];
-  const where = st ? `on ${st} in ${area}` : `in ${area}`;
+  const areaDef = AREAS.find((a) => a.slug === pub.area) || {};
+  const downs = areaDef.region === 'downs';
+  // Village areas name the nearest village rather than the area ("in Fulking", not "in South Downs villages").
+  const place = areaDef.points
+    ? areaDef.points.map((pt) => ({ n: pt.name, d: (pt.lat - pub.lat) ** 2 + (pt.lng - pub.lng) ** 2 })).sort((x, y) => x.d - y.d)[0].n
+    : area;
+  const where = st ? `on ${st} in ${place}` : `in ${place}`;
   intro.push(
     pick([
-      `${pub.name} is ${article} ${type} ${where}${pub.area === 'hove' ? '' : ', Brighton & Hove'}${pub.postcode ? ` (${pub.postcode})` : ''}.`,
+      `${pub.name} is ${article} ${type} ${where}${pub.area === 'hove' || downs ? '' : ', Brighton & Hove'}${pub.postcode ? ` (${pub.postcode})` : ''}.`,
       `You will find ${pub.name}, ${article} ${type}, ${where}${pub.postcode ? `, postcode ${pub.postcode}` : ''}.`,
       `${pub.name} is listed on Google Maps as ${article} ${type} and sits ${where}${pub.postcode ? ` (${pub.postcode})` : ''}.`,
     ]),
   );
-  intro.push(`It is one of ${areaCount} ${areaCount === 1 ? 'venue' : 'venues'} in ${area} included in this guide.`);
+  intro.push(areaDef.points ? `It is one of ${areaCount} South Downs village pubs included in this guide.` : `It is one of ${areaCount} ${areaCount === 1 ? 'venue' : 'venues'} in ${area} included in this guide.`);
   const rating = ratingSentence(pub, stats, pick);
   if (rating) intro.push(rating);
 

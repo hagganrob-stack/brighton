@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { pubs, areas, ROUNDUPS, combos, lastChecked, ROUNDUP_GUIDE, AREA_GUIDE } from '@/lib/data';
+import { allPubs, areas, ROUNDUPS, combos, lastChecked, ROUNDUP_GUIDE, AREA_GUIDE } from '@/lib/data';
 import { GUIDES, guidePath } from '@/lib/guides';
 import { abs } from '@/lib/seo';
 import { getPosts, postPath } from '@/lib/blog';
@@ -22,6 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ROUNDUPS.filter((r) => !ROUNDUP_GUIDE[r.slug]).map((r) => entry(`/best/${r.slug}`, 0.8)),
     ...areas.filter((a) => !AREA_GUIDE[a.slug]).map((a) => entry(`/areas/${a.slug}`, 0.8)),
     ...combos().map((c) => entry(`/best/${c.roundup.slug}/${c.area.slug}`, 0.7)),
-    ...pubs.map((p) => entry(`/pubs/${p.slug}`, 0.6, new Date(p.detailsCheckedAt))),
+    ...allPubs.map((p) => entry(`/pubs/${p.slug}`, 0.6, new Date(p.detailsCheckedAt))),
   ];
 }

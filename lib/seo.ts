@@ -4,6 +4,7 @@ import {
   type Area,
   type Roundup,
   areaName,
+  placeName,
   yesFeatures,
   FEATURE_LABELS,
   override,
@@ -56,7 +57,7 @@ export function pubTitle(p: Pub) {
   if (p.customTitle) return p.customTitle;
   const kw = (pubKeywords as Record<string, { title?: string }>)[p.slug];
   if (kw?.title) return kw.title;
-  const a = areaName(p.area);
+  const a = placeName(p);
   const options = [`${p.name}, ${a}: Hours, Food & Facilities`, `${p.name}, ${a}: Hours & Facilities`, `${p.name}, ${a}: Opening Hours`, `${p.name}, ${a}`, `${p.name}, Brighton`, p.name];
   return options.find((o) => o.length <= TITLE_MAX) ?? p.name;
 }
@@ -65,7 +66,7 @@ export function pubDescription(p: Pub) {
   if (p.customDescription) return p.customDescription;
   const { street } = addressLines(p);
   const feats = yesFeatures(p).filter((k) => k !== 'food' || !yesFeatures(p).includes('sundayRoast')).slice(0, 3);
-  const parts = [`${p.name}, ${street.replace(/^\d+[a-z]?(\s*[-–]\s*\d+[a-z]?)?\s+/i, '')}, ${areaName(p.area)}.`];
+  const parts = [`${p.name}, ${street.replace(/^\d+[a-z]?(\s*[-–]\s*\d+[a-z]?)?\s+/i, '')}, ${placeName(p)}.`];
   if (p.rating != null) parts.push(`Rated ${p.rating.toFixed(1)} on Google (${(p.reviewCount ?? 0).toLocaleString('en-GB')} reviews).`);
   if (feats.length) parts.push(`${lowerList(feats.map((k) => FEATURE_LABELS[k]))}.`);
   for (const tail of ['Opening hours, map & nearby pubs.', 'Opening hours & map.', 'Hours & map.']) {

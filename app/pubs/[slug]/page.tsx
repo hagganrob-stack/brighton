@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Beer, CalendarCheck, Check, Clock, ExternalLink, Globe, MapPin, Minus, Navigation, Phone, Star, X } from 'lucide-react';
 import {
-  pubs,
+  allPubs,
   getPub,
+  isDowns,
+  placeName,
   areaName,
   nearbyPubs,
   addressLines,
@@ -26,7 +28,7 @@ import { gettingThere, pubFaqs } from '@/lib/pubfaq';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return pubs.map((p) => ({ slug: p.slug }));
+  return allPubs.map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -108,7 +110,9 @@ function DetailRow({ icon: Icon, label, children }: { icon: typeof Phone; label:
 export default async function PubPage({ params }: Props) {
   const pub = getPub((await params).slug);
   if (!pub) notFound();
-  const area = areaName(pub.area);
+  const downs = isDowns(pub);
+  const area = downs ? placeName(pub) : areaName(pub.area);
+  const areaLink = downs ? 'South Downs pubs' : area;
   const { street, town, postcode } = addressLines(pub);
   const near = nearbyPubs(pub, 5);
   const there = gettingThere(pub);
@@ -129,8 +133,8 @@ export default async function PubPage({ params }: Props) {
       <Breadcrumbs
         crumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Areas', path: '/areas' },
-          { name: area, path: areaPath(pub.area) },
+          ...(downs ? [] : [{ name: 'Areas', path: '/areas' }]),
+          { name: areaLink, path: areaPath(pub.area) },
           { name: pub.name, path: `/pubs/${pub.slug}` },
         ]}
       />
@@ -140,7 +144,7 @@ export default async function PubPage({ params }: Props) {
         title={pub.name}
         icon={Beer}
         stats={stats}
-        art={<CityMap id="pub-map" eager highlightPub={pub} className="w-full" />}
+        art={downs ? undefined : <CityMap id="pub-map" eager highlightPub={pub} className="w-full" />}
         intro={
           <p className="flex items-start gap-1.5">
             <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
@@ -192,7 +196,7 @@ export default async function PubPage({ params }: Props) {
               ))}
               <p>
                 <Link href={areaPath(pub.area)} className="font-medium text-blue hover:underline">
-                  More pubs in {area}
+                  {downs ? 'More South Downs pubs' : `More pubs in ${area}`}
                 </Link>
               </p>
             </div>
@@ -288,7 +292,7 @@ export default async function PubPage({ params }: Props) {
             eyebrow="Within walking distance"
             action={
               <Link href={areaPath(pub.area)} className="text-sm font-semibold text-blue hover:underline">
-                All pubs in {area}
+                {downs ? 'South Downs pubs on the blog' : `All pubs in ${area}`}
               </Link>
             }
           >

@@ -1,5 +1,5 @@
 // Profile-page extras for every pub: "getting there" and an FAQ, built only from the pub's data.
-import { type Pub, areaName, streetName, nearestStation, nearbyPubs, formatDistance, addressLines } from './data';
+import { type Pub, areaName, placeName, isDowns, streetName, nearestStation, nearbyPubs, formatDistance, addressLines } from './data';
 import { latestClose, listJoin } from './guides';
 
 export type Faq = { q: string; a: string };
@@ -8,7 +8,12 @@ const walk = (m: number) => Math.max(1, Math.round(m / 80));
 export function gettingThere(p: Pub) {
   const st = nearestStation(p);
   const { town, postcode } = addressLines(p);
-  const lines = [`${p.name} is on ${streetName(p)} in ${areaName(p.area)}, ${town} ${postcode}.`];
+  const lines = [isDowns(p) ? `${p.name} is on ${streetName(p)}, ${town} ${postcode}, outside Brighton & Hove.` : `${p.name} is on ${streetName(p)} in ${areaName(p.area)}, ${town} ${postcode}.`];
+  // Our station list covers the city only, so village pubs get no station distance.
+  if (isDowns(p)) {
+    lines.push('Village pubs are usually easiest by car, bus or on foot from the Downs; check bus times and parking with the pub.');
+    return { lines, station: st };
+  }
   lines.push(
     st.m <= 2000
       ? `The nearest railway station is ${st.name}, about ${formatDistance(st.m)} away (roughly ${walk(st.m)} minutes' walk in a straight line).`
@@ -23,7 +28,9 @@ export function pubFaqs(p: Pub): Faq[] {
   const st = nearestStation(p);
   out.push({
     q: `Where is ${p.name}?`,
-    a: `${p.name} is at ${p.address?.replace(/, Brighton and Hove/g, '')}, in the ${areaName(p.area)} area of Brighton & Hove. The nearest railway station is ${st.name}, about ${formatDistance(st.m)} away.`,
+    a: isDowns(p)
+      ? `${p.name} is at ${p.address}, in ${placeName(p)}, outside Brighton & Hove.`
+      : `${p.name} is at ${p.address?.replace(/, Brighton and Hove/g, '')}, in the ${areaName(p.area)} area of Brighton & Hove. The nearest railway station is ${st.name}, about ${formatDistance(st.m)} away.`,
   });
   const late = latestClose(p);
   if (late) out.push({ q: `What time does ${p.name} close?`, a: `Its Google listing gives the latest closing time as ${late.label} on ${late.day}s. Full opening hours for every day are on this page. Hours can change, especially on bank holidays, so check with the pub before you go.` });

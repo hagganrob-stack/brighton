@@ -1,4 +1,4 @@
-import { type Pub, FEATURE_LABELS, FEATURE_ORDER, addressLines, areaName } from './data';
+import { type Pub, FEATURE_LABELS, FEATURE_ORDER, addressLines, areaName, isDowns, placeName } from './data';
 import { DAYS, DAY_SCHEMA, parseRanges } from './hours';
 import { abs, SITE_NAME } from './seo';
 
@@ -66,7 +66,7 @@ export function pubSchema(p: Pub) {
       addressCountry: 'GB',
     },
     geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
-    containedInPlace: { '@type': 'Place', name: `${areaName(p.area)}, Brighton & Hove` },
+    containedInPlace: { '@type': 'Place', name: isDowns(p) ? placeName(p) : `${areaName(p.area)}, Brighton & Hove` },
     telephone: p.phone || undefined,
     sameAs: p.website ? [p.website.split('?')[0]] : undefined,
     hasMap: p.googleMapsUrl,

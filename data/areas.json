@@ -76,5 +76,94 @@
     "name": "Rottingdean",
     "lat": 50.8085,
     "lng": -0.0575
+  },
+  {
+    "slug": "portslade",
+    "name": "Portslade",
+    "lat": 50.8385,
+    "lng": -0.2085
+  },
+  {
+    "slug": "ditchling",
+    "name": "Ditchling",
+    "lat": 50.9212,
+    "lng": -0.1137,
+    "region": "downs",
+    "maxKm": 1.0
+  },
+  {
+    "slug": "south-downs",
+    "name": "South Downs villages",
+    "lat": 50.88,
+    "lng": -0.1,
+    "region": "downs",
+    "maxKm": 0.9,
+    "points": [
+      {
+        "name": "Fulking",
+        "lat": 50.8905,
+        "lng": -0.2288
+      },
+      {
+        "name": "Poynings",
+        "lat": 50.8912,
+        "lng": -0.2025
+      },
+      {
+        "name": "Devil's Dyke",
+        "lat": 50.8853,
+        "lng": -0.2133
+      },
+      {
+        "name": "Pyecombe",
+        "lat": 50.8985,
+        "lng": -0.16
+      },
+      {
+        "name": "Clayton",
+        "lat": 50.91,
+        "lng": -0.1528
+      },
+      {
+        "name": "Falmer",
+        "lat": 50.865,
+        "lng": -0.088
+      },
+      {
+        "name": "Kingston near Lewes",
+        "lat": 50.8556,
+        "lng": -0.0302
+      },
+      {
+        "name": "Rodmell",
+        "lat": 50.8387,
+        "lng": 0.0129
+      },
+      {
+        "name": "Glynde",
+        "lat": 50.864,
+        "lng": 0.069
+      },
+      {
+        "name": "Firle",
+        "lat": 50.8466,
+        "lng": 0.0857
+      },
+      {
+        "name": "Alfriston",
+        "lat": 50.8064,
+        "lng": 0.1573
+      },
+      {
+        "name": "Wilmington",
+        "lat": 50.8194,
+        "lng": 0.187
+      },
+      {
+        "name": "Jevington",
+        "lat": 50.793,
+        "lng": 0.2223
+      }
+    ]
   }
 ]
