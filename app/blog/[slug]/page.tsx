@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Clock, Info } from 'lucide-react';
-import { AI_DISCLOSURE, BLOG_PATH, blogPostingSchema, faqSchema, getPost, getPosts, longDate, postPath } from '@/lib/blog';
+import { AI_DISCLOSURE, BLOG_NAME, BLOG_PATH, blogPostingSchema, faqSchema, getPost, getPosts, longDate, postPath } from '@/lib/blog';
 import { EDITOR } from '@/lib/author';
 import { meta } from '@/lib/seo';
 import { Breadcrumbs, Eyebrow, hasHero, heroAlt, JsonLd, SectionHeading } from '@/components/ui';
@@ -30,10 +30,10 @@ export default async function BlogPost({ params }: Props) {
   return (
     <>
       <JsonLd data={[blogPostingSchema(post), ...(post.faqs.length ? [faqSchema(post.faqs)] : [])]} />
-      <Breadcrumbs crumbs={[{ name: 'Home', path: '/' }, { name: 'Blog', path: BLOG_PATH }, { name: post.title, path: postPath(post.slug) }]} />
+      <Breadcrumbs crumbs={[{ name: 'Home', path: '/' }, { name: BLOG_NAME, path: BLOG_PATH }, { name: post.title, path: postPath(post.slug) }]} />
       <article className="mx-auto max-w-3xl">
         <header>
-          <Eyebrow>The blog</Eyebrow>
+          <Eyebrow>{BLOG_NAME}</Eyebrow>
           <h1 className="text-4xl font-extrabold leading-[1.08] sm:text-5xl">{post.title}</h1>
           <p className="mt-5 text-xl text-muted">{post.description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-line py-4 text-sm">
@@ -105,7 +105,7 @@ export default async function BlogPost({ params }: Props) {
 
       <section aria-labelledby="more-posts" className="mx-auto mt-16 max-w-5xl">
         <SectionHeading id="more-posts" eyebrow="Keep reading">
-          More from the blog
+          More from The Brighton Beer Blog
         </SectionHeading>
         <ul className="grid gap-4 md:grid-cols-3">
           {more.map((p) => (

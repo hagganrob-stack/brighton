@@ -286,7 +286,7 @@ function LatestPosts() {
     <section aria-labelledby="from-the-blog" className="mb-24">
       <SectionHeading
         id="from-the-blog"
-        eyebrow="From the blog"
+        eyebrow="The Brighton Beer Blog"
         action={
           <Link href={BLOG_PATH} className="inline-flex items-center gap-1 font-semibold text-blue hover:underline">
             All posts <ArrowRight aria-hidden="true" className="h-4 w-4" />

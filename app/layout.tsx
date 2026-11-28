@@ -164,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </li>
                 ))}
                 <li>
-                  <Link href="/blog" className="text-muted hover:text-blue">Blog</Link>
+                  <Link href="/blog" className="text-muted hover:text-blue">The Brighton Beer Blog</Link>
                 </li>
                 <li>
                   <Link href="/about" className="text-muted hover:text-blue">About this guide</Link>

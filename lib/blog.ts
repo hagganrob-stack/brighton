@@ -23,6 +23,7 @@ export type Post = PostMeta & { body: string };
 
 const DIR = path.join(process.cwd(), 'content/blog');
 export const BLOG_PATH = '/blog';
+export const BLOG_NAME = 'The Brighton Beer Blog';
 export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 
 /** The disclosure shown on every post and on the About page. */
@@ -97,7 +98,7 @@ export function blogPostingSchema(p: PostMeta) {
     ...(p.image ? { image: abs(`/hero/${p.image}-tall-900.webp`) } : {}),
     author: { '@type': 'Person', '@id': abs('/about#dean-james'), name: EDITOR.name, url: abs(EDITOR.url) },
     publisher: { '@type': 'Organization', '@id': abs('/#organization'), name: SITE_NAME, url: abs('/') },
-    isPartOf: { '@type': 'Blog', name: `${SITE_NAME} blog`, url: abs(BLOG_PATH) },
+    isPartOf: { '@type': 'Blog', '@id': `${abs(BLOG_PATH)}#blog`, name: BLOG_NAME, url: abs(BLOG_PATH) },
   };
 }
 
@@ -106,5 +107,20 @@ export function faqSchema(faqs: Faq[]) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+export function blogSchema(posts: PostMeta[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${abs(BLOG_PATH)}#blog`,
+    name: BLOG_NAME,
+    description: 'Dean James on Brighton pubs and beer, with every pub fact linked to its source.',
+    url: abs(BLOG_PATH),
+    inLanguage: 'en-GB',
+    author: { '@type': 'Person', '@id': abs('/about#dean-james'), name: EDITOR.name },
+    publisher: { '@type': 'Organization', '@id': abs('/#organization'), name: SITE_NAME },
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', '@id': `${abs(postPath(p.slug))}#post`, headline: p.title, url: abs(postPath(p.slug)), datePublished: p.date })),
   };
 }
