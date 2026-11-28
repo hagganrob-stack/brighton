@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Clock, Info } from 'lucide-react';
-import { AI_DISCLOSURE, BLOG_NAME, BLOG_PATH, blogPostingSchema, faqSchema, getPost, getPosts, longDate, postPath } from '@/lib/blog';
+import { ArrowRight, Clock } from 'lucide-react';
+import { BLOG_NAME, BLOG_PATH, blogPostingSchema, faqSchema, getPost, getPosts, longDate, postPath } from '@/lib/blog';
 import { EDITOR } from '@/lib/author';
 import { meta } from '@/lib/seo';
 import { Breadcrumbs, Eyebrow, hasHero, heroAlt, JsonLd, SectionHeading } from '@/components/ui';
@@ -54,10 +54,6 @@ export default async function BlogPost({ params }: Props) {
               <Clock aria-hidden="true" className="h-4 w-4" /> {post.readMins} min read
             </span>
           </div>
-          <p className="mt-4 flex items-start gap-2 rounded-xl bg-canvas p-3 text-sm text-muted">
-            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
-            {AI_DISCLOSURE}
-          </p>
         </header>
         {post.image && hasHero(post.image) && (
           <picture>
