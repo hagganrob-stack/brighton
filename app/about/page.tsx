@@ -1,4 +1,3 @@
-import { AI_DISCLOSURE } from '@/lib/blog';
 import Link from 'next/link';
 import { pubs, areas, monthYear, lastChecked, FEATURE_LABELS, FEATURE_ORDER } from '@/lib/data';
 import { meta } from '@/lib/seo';
@@ -116,7 +115,6 @@ export default function About() {
             fair chance you&apos;ve found Dean.
           </p>
           <p className="font-display text-2xl font-bold text-navy">Mine&apos;s a pint. Cheers!</p>
-          <p className="text-sm text-muted">About The Brighton Beer Blog: {AI_DISCLOSURE}</p>
         </Section>
       </article>
 
