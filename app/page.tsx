@@ -9,6 +9,7 @@ import { EditorCard } from '@/components/Byline';
 import { entityGraph } from '@/lib/author';
 import { HUB, SPOKES, christmasSeason } from '@/lib/christmas';
 import { GUIDES } from '@/lib/guides';
+import { getPosts, postPath, BLOG_PATH, longDate } from '@/lib/blog';
 
 export const metadata = meta(
   '/',
@@ -278,6 +279,39 @@ function ChristmasBlock() {
   );
 }
 
+function LatestPosts() {
+  const posts = getPosts().slice(0, 3);
+  if (!posts.length) return null;
+  return (
+    <section aria-labelledby="from-the-blog" className="mb-24">
+      <SectionHeading
+        id="from-the-blog"
+        eyebrow="From the blog"
+        action={
+          <Link href={BLOG_PATH} className="inline-flex items-center gap-1 font-semibold text-blue hover:underline">
+            All posts <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        }
+      >
+        Latest from Dean
+      </SectionHeading>
+      <ul className="grid gap-4 md:grid-cols-3">
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link href={postPath(p.slug)} prefetch={false} className="card card-hover group flex h-full flex-col rounded-2xl p-5">
+              <span className="text-sm text-muted">
+                {longDate(p.date)} · {p.readMins} min read
+              </span>
+              <span className="mt-1.5 font-display text-lg font-bold leading-snug text-navy group-hover:text-blue">{p.title}</span>
+              <span className="mt-2 text-sm text-muted">{p.description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -299,6 +333,7 @@ export default function Home() {
 
       <MapSection />
       <Podium />
+      <LatestPosts />
       <EditorCard />
     </>
   );

@@ -277,6 +277,7 @@ export function PageHeader({
 type HeroImage = { alt: string; credit: { text: string; url: string } | null; position?: string };
 const HEROES = heroesJson as unknown as Record<string, HeroImage>;
 export const hasHero = (name: string) => !name.startsWith('_') && name in HEROES;
+export const heroAlt = (name: string) => HEROES[name]?.alt ?? '';
 
 export function HeroPhoto({ image, className = '', priority = true }: { image: string; className?: string; priority?: boolean }) {
   const img = HEROES[image];

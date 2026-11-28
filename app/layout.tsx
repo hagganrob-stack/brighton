@@ -44,6 +44,7 @@ const NAV = [
   { href: '/pubs-in-brighton', label: 'All pubs' },
   { href: '/guides', label: 'Guides' },
   { href: '/areas', label: 'Areas' },
+  { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
 ];
 
@@ -68,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {NAV.map((n) =>
                   n.href === '/guides' ? (
                     <li key={n.href} className="group">
-                      <Link href={n.href} aria-haspopup="true" className="relative flex items-center gap-1 rounded-full after:absolute after:inset-x-0 after:top-full after:h-6 px-3 py-1.5 text-navy transition hover:bg-canvas hover:text-blue">
+                      <Link href={n.href} aria-haspopup="true" className="relative flex items-center gap-1 whitespace-nowrap rounded-full after:absolute after:inset-x-0 after:top-full after:h-6 px-2.5 py-1.5 sm:px-3 text-navy transition hover:bg-canvas hover:text-blue">
                         {n.label}
                         <svg aria-hidden="true" viewBox="0 0 12 12" className="hidden h-3 w-3 sm:block"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </Link>
@@ -102,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </li>
                   ) : (
                     <li key={n.href}>
-                      <Link href={n.href} className="block rounded-full px-3 py-1.5 text-navy transition hover:bg-canvas hover:text-blue">
+                      <Link href={n.href} className="block whitespace-nowrap rounded-full px-2.5 py-1.5 text-navy transition sm:px-3 hover:bg-canvas hover:text-blue">
                         {n.label}
                       </Link>
                     </li>
@@ -162,6 +163,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <Link href={roundupPath(r.slug)} className="text-muted hover:text-blue">{r.label}</Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/blog" className="text-muted hover:text-blue">Blog</Link>
+                </li>
                 <li>
                   <Link href="/about" className="text-muted hover:text-blue">About this guide</Link>
                 </li>
