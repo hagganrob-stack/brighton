@@ -161,7 +161,7 @@ function Podium() {
   const top = ranked.slice(0, 3);
   const next = ranked.slice(3, 9);
   return (
-    <section aria-labelledby="top-rated">
+    <section aria-labelledby="top-rated" className="mb-24">
       <SectionHeading
         id="top-rated"
         eyebrow="Ranked by Google rating, weighted by reviews"
