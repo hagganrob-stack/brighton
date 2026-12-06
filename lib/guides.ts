@@ -598,7 +598,7 @@ function build(): Guide[] {
       keyword: 'roasts brighton',
       secondary: ['carvery brighton', 'best carvery brighton', 'sunday roast brighton'],
       title: 'Sunday Roast in Brighton: Pubs and Carveries',
-      h1: 'Sunday Roast in Brighton: Pubs and Carveries',
+      h1: 'Sunday Roast in Brighton & Hove: Where to Eat It',
       description: `Roasts in Brighton: ${roast.length} pubs whose own websites say they serve a Sunday roast or carvery, ranked by Google rating, with vegan roasts and dogs noted.`,
       kicker: `${roast.length} roast pubs`,
       image: 'sunday-roasts',

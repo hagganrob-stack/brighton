@@ -6,6 +6,7 @@ import {
   getPub,
   isDowns,
   placeName,
+  displayName,
   areaName,
   nearbyPubs,
   addressLines,
@@ -83,7 +84,7 @@ function FeatureTile({ k, pub }: { k: FeatureKey; pub: Pub }) {
             </span>
           )}
           {f.value !== 'unknown' && f.evidence?.url && (
-            <a href={f.evidence.url} rel="nofollow noopener" className="text-xs text-muted underline hover:text-blue" aria-label={`Source for ${label.toLowerCase()}`}>
+            <a href={f.evidence.url} rel="noopener" className="text-xs text-muted underline hover:text-blue" aria-label={`Source for ${label.toLowerCase()}`}>
               source
             </a>
           )}
@@ -141,7 +142,7 @@ export default async function PubPage({ params }: Props) {
 
       <PageHeader
         kicker={`${pub.googleType || 'Pub'} in ${area}`}
-        title={pub.name}
+        title={displayName(pub)}
         icon={Beer}
         stats={stats}
         art={downs ? undefined : <CityMap id="pub-map" eager highlightPub={pub} className="w-full" />}
@@ -199,6 +200,21 @@ export default async function PubPage({ params }: Props) {
                   {downs ? 'More South Downs pubs' : `More pubs in ${area}`}
                 </Link>
               </p>
+              {downs && (
+                <p className="text-sm text-muted">
+                  Other village pubs in this guide:{' '}
+                  {allPubs
+                    .filter((o) => o.slug !== pub.slug && isDowns(o))
+                    .map((o, i, arr) => (
+                      <span key={o.slug}>
+                        <Link href={`/pubs/${o.slug}`} prefetch={false} className="text-blue hover:underline">
+                          {o.name}
+                        </Link>
+                        {i < arr.length - 1 ? ', ' : '.'}
+                      </span>
+                    ))}
+                </p>
+              )}
             </div>
           </section>
 

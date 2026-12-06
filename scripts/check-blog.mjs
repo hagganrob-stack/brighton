@@ -55,6 +55,9 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).sort())
   const kw = keywordRe(fm.keyword);
   if (fm.title.length > 60) fail(slug, `title ${fm.title.length} chars`);
   if (!kw.test(fm.title)) fail(slug, 'keyword not in title');
+  const h1 = fm.h1 ?? fm.title;
+  if (!kw.test(h1)) fail(slug, 'keyword not in H1');
+  if (h1 === fm.title) fail(slug, 'H1 is identical to the title tag');
   if (fm.description.length > 155) fail(slug, `description ${fm.description.length} chars`);
   if (!fm.keyword.split(/\s+/).every((t) => slug.includes(t.replace(/y$/, '')))) fail(slug, 'keyword not in slug');
   const words = plain(body).split(' ');

@@ -122,6 +122,10 @@ export function getRoundup(slug: string) {
 export function areaName(slug: string) {
   return ALL_AREAS.find((a) => a.slug === slug)?.name ?? slug;
 }
+/** The pub's name, plus where it is when another pub in the guide has the same name (for unique H1s). */
+export function displayName(p: Pub) {
+  return allPubs.some((o) => o.slug !== p.slug && o.name.toLowerCase() === p.name.toLowerCase()) ? `${p.name}, ${placeName(p)}` : p.name;
+}
 /** Where a pub is, for prose and titles: the nearest village for village areas, otherwise the area name. */
 export function placeName(p: Pub) {
   const a = ALL_AREAS.find((x) => x.slug === p.area);

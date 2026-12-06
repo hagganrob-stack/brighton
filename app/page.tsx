@@ -3,7 +3,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import { pubs, areas, ROUNDUPS, pubsInArea, pubsWith, rank, monthYear, lastChecked, areaName, addressLines, yesFeatures, type Roundup, roundupPath, areaPath } from '@/lib/data';
 import { meta, SITE_NAME } from '@/lib/seo';
 import { websiteSchema } from '@/lib/schema';
-import { Breadcrumbs, ButtonLink, Eyebrow, FEATURE_ICON, FeatureChip, HeroPhoto, JsonLd, PubCard, Rating, SectionHeading, StatRow, hasHero } from '@/components/ui';
+import { Breadcrumbs, ButtonLink, Eyebrow, FEATURE_ICON, FeatureChip, HeroPhoto, heroAlt, JsonLd, PubCard, Rating, SectionHeading, StatRow, hasHero } from '@/components/ui';
 import { CityMap } from '@/components/CityMap';
 import { EditorCard } from '@/components/Byline';
 import { entityGraph } from '@/lib/author';
@@ -101,7 +101,7 @@ function BentoTile({ r }: { r: Roundup }) {
                 src={r.slug === 'sunday-roasts' ? `/hero/${r.slug}-wide-1280.webp` : `/hero/${r.slug}-tall-600.webp`}
                 srcSet={r.slug === 'sunday-roasts' ? `/hero/${r.slug}-wide-1280.webp 1280w` : `/hero/${r.slug}-tall-600.webp 600w, /hero/${r.slug}-tall-900.webp 900w`}
                 sizes="(min-width: 1024px) 740px, 100vw"
-                alt=""
+                alt={heroAlt(r.slug)}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
               />
@@ -258,7 +258,7 @@ function ChristmasBlock() {
                       src={`/hero/${img}-tall-600.webp`}
                       width={600}
                       height={800}
-                      alt=""
+                      alt={heroAlt(img)}
                       loading="lazy"
                       decoding="async"
                       className="aspect-[4/3] w-full object-cover"

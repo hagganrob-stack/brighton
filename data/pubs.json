@@ -135,7 +135,7 @@
     "lat": 50.819964,
     "lng": -0.1399727,
     "phone": "020 3835 5767",
-    "website": "https://www.alcotraz.co.uk/locations/brighton/?utm_source=google&utm_medium=gmb&utm_campaign=yext",
+    "website": "https://alcotraz.co.uk/locations/brighton/?utm_source=google&utm_medium=gmb&utm_campaign=yext",
     "openingHours": {
       "sunday": "2:15–6:25 pm",
       "monday": "Closed",
@@ -249,7 +249,7 @@
     "lat": 50.835229,
     "lng": -0.1827067,
     "phone": "01273 748595",
-    "website": "http://www.ancientmariner.pub/",
+    "website": "https://www.ancientmariner.pub/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "3–11 pm",
@@ -489,7 +489,7 @@
     "lat": 50.8231293,
     "lng": -0.1397671,
     "phone": "01273 727898",
-    "website": "http://barvalentino.co.uk/",
+    "website": "https://barvalentino.co.uk/",
     "openingHours": {
       "sunday": "3 pm–12 am",
       "monday": "12–11 am, 5 pm–12 am",
@@ -724,7 +724,7 @@
     "lat": 50.8221041,
     "lng": -0.1409761,
     "phone": "01273 731864",
-    "website": "http://www.batharms.pub/",
+    "website": "https://www.batharms.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -843,7 +843,7 @@
     "lat": 50.821436899999995,
     "lng": -0.138205,
     "phone": "01273 777200",
-    "website": "https://www.beatone.co.uk/brighton?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
+    "website": "https://www.beatone.co.uk/bars/brighton?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
     "openingHours": {
       "sunday": "4 pm–1 am",
       "monday": "4 pm–12 am",
@@ -958,7 +958,7 @@
     "lat": 50.8337898,
     "lng": -0.18795209999999998,
     "phone": null,
-    "website": "http://www.before-hove.co.uk/",
+    "website": "https://beforethedevilknowsyouredead.co.uk/",
     "openingHours": {
       "saturday": "Closed",
       "sunday": "Closed",
@@ -1069,7 +1069,7 @@
     "lat": 50.8273382,
     "lng": -0.1659226,
     "phone": "01273 774266",
-    "website": "http://www.bisonbeer.co.uk/hove",
+    "website": "https://www.bisonbeer.co.uk/hove",
     "openingHours": {
       "sunday": "12–9 pm",
       "monday": "Closed",
@@ -1182,7 +1182,7 @@
     "lat": 50.817292699999996,
     "lng": -0.12413329999999999,
     "phone": null,
-    "website": "http://www.bisonbeer.co.uk/beachbar",
+    "website": "https://www.bisonbeer.co.uk/beachbar",
     "openingHours": {
       "sunday": "12–8 pm",
       "monday": "12–8 pm",
@@ -1297,7 +1297,7 @@
     "lat": 50.820174699999995,
     "lng": -0.1304339,
     "phone": "01273 671119",
-    "website": "http://www.blackdovebrighton.com/",
+    "website": "https://www.blackdovebrighton.com/",
     "openingHours": {
       "sunday": "2:30–11 pm",
       "monday": "2:30 pm–12 am",
@@ -1518,7 +1518,7 @@
     "lat": 50.821166299999994,
     "lng": -0.141145,
     "phone": "01273 711884",
-    "website": "http://www.blacklion.pub/",
+    "website": "https://www.blacklion.pub/",
     "openingHours": {
       "sunday": "12 pm–2 am",
       "monday": "12 pm–1 am",
@@ -1652,7 +1652,7 @@
     "lat": 50.82749,
     "lng": -0.1672167,
     "phone": "01273 749110",
-    "website": "https://www.greatlocalpubs.co.uk/blind-busker-hove?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
+    "website": "https://www.greatlocalpubs.co.uk/pubs/blind-busker-hove?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
     "openingHours": {
       "sunday": "11 am–11 pm",
       "monday": "11 am–11 pm",
@@ -1905,7 +1905,7 @@
     "lat": 50.8224525,
     "lng": -0.1341849,
     "phone": "01273 686386",
-    "website": "http://www.brightonbierhaus.pub/",
+    "website": "https://www.brightonbierhaus.pub/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "12–11 pm",
@@ -2022,7 +2022,7 @@
     "lat": 50.820021,
     "lng": -0.1309658,
     "phone": "01273 600550",
-    "website": "http://www.brightonrocksbar.co.uk/",
+    "website": "https://brightonrocksbar.co.uk/",
     "openingHours": {
       "sunday": "2 pm–12:30 am",
       "monday": "4 pm–12:30 am",
@@ -2244,7 +2244,7 @@
     "lat": 50.820093299999996,
     "lng": -0.13283999999999999,
     "phone": "01273 622386",
-    "website": "http://www.camelfordarms.com/",
+    "website": "https://www.camelford-arms.co.uk/",
     "openingHours": {
       "sunday": "12–9:30 pm",
       "monday": "12–10 pm",
@@ -2374,7 +2374,7 @@
     "lat": 50.8306385,
     "lng": -0.13459459999999998,
     "phone": "01273 624434",
-    "website": "http://www.carolineofbrunswick.co.uk/",
+    "website": "https://carolineofbrunswick.co.uk/",
     "openingHours": {
       "sunday": "2–11 pm",
       "monday": "2–11 pm",
@@ -3071,7 +3071,7 @@
     "lat": 50.8431467,
     "lng": -0.1516132,
     "phone": "01273 559494",
-    "website": "http://linktr.ee/crownandanchorbrighton",
+    "website": "https://linktr.ee/crownandanchorbrighton",
     "openingHours": {
       "sunday": "12–9 pm",
       "monday": "Closed",
@@ -3180,7 +3180,7 @@
     "lat": 50.8232413,
     "lng": -0.1445164,
     "phone": "01273 710928",
-    "website": "http://www.crownsbrighton.co.uk/",
+    "website": "https://crownsbrighton.co.uk/",
     "openingHours": {
       "sunday": "11 am–2 am",
       "monday": "11 am–2 am",
@@ -3402,7 +3402,7 @@
     "lat": 50.8241495,
     "lng": -0.1400981,
     "phone": "01273 683844",
-    "website": "http://www.deadwaxsocial.pub/",
+    "website": "https://www.deadwaxsocial.pub/",
     "openingHours": {
       "sunday": "12 pm–2 am",
       "monday": "Closed",
@@ -4457,7 +4457,7 @@
     "lat": 50.8255044,
     "lng": -0.13731649999999998,
     "phone": "01273 628091",
-    "website": "http://www.fountainheadbrighton.pub/",
+    "website": "https://www.fountainheadbrighton.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12 pm–12 am",
@@ -4583,7 +4583,7 @@
     "lat": 50.825681499999995,
     "lng": -0.1597066,
     "phone": "01273 732043",
-    "website": "http://www.freemasons.pub/",
+    "website": "https://www.freemasons.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12 pm–12 am",
@@ -4925,7 +4925,7 @@
     "lat": 50.832076099999995,
     "lng": -0.1481391,
     "phone": "01273 204993",
-    "website": "http://goodcompanions.pub/",
+    "website": "https://www.goodcompanions.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -5047,7 +5047,7 @@
     "lat": 50.8280025,
     "lng": -0.1359896,
     "phone": "01273 677654",
-    "website": "https://www.greatlocalpubs.co.uk/the-great-eastern-brighton?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
+    "website": "https://www.greatlocalpubs.co.uk/pubs/the-great-eastern-brighton?utm_source=gmb&utm_medium=organic&utm_campaign=homepage",
     "openingHours": {
       "sunday": "12–11:30 pm",
       "monday": "12–11:30 pm",
@@ -5407,7 +5407,7 @@
     "lat": 50.8272854,
     "lng": -0.12631599999999998,
     "phone": "01273 601419",
-    "website": "http://www.hausonthehill.pub/",
+    "website": "https://www.hausonthehill.pub/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "3–11 pm",
@@ -5753,7 +5753,7 @@
     "lat": 50.8264888,
     "lng": -0.1659899,
     "phone": "01273 738266",
-    "website": "http://www.hoveplace.co.uk/",
+    "website": "https://www.hoveplace.co.uk/",
     "openingHours": {
       "sunday": "11 am–11 pm",
       "monday": "11 am–11 pm",
@@ -6323,7 +6323,7 @@
     "lat": 50.825100299999995,
     "lng": -0.1552898,
     "phone": "01273 900845",
-    "website": "http://themarisandotter.co.uk/",
+    "website": "https://www.themarisandotter.co.uk/",
     "openingHours": null,
     "rating": 4.4,
     "reviewCount": 210,
@@ -6550,7 +6550,7 @@
     "lat": 50.8239391,
     "lng": -0.1389858,
     "phone": "01273 684951",
-    "website": "http://www.mashtun.pub/",
+    "website": "https://www.mashtun.pub/",
     "openingHours": {
       "sunday": "12 pm–2 am",
       "monday": "12 pm–2 am",
@@ -7265,7 +7265,7 @@
     "lat": 50.8277779,
     "lng": -0.17212049999999998,
     "phone": "01273 772929",
-    "website": "http://oldalbion.pub/",
+    "website": "https://www.oldalbion.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -7603,7 +7603,7 @@
     "lat": 50.8372563,
     "lng": -0.13621329999999998,
     "phone": "01273 880102",
-    "website": "http://www.openhouse.pub/",
+    "website": "https://www.openhouse.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -8095,7 +8095,7 @@
     "lat": 50.8417543,
     "lng": -0.1410818,
     "phone": "01273 330517",
-    "website": "http://www.prestonparktavern.co.uk/",
+    "website": "http://www.prestonparktavern.pub/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "3–11 pm",
@@ -8452,7 +8452,7 @@
     "lat": 50.8376813,
     "lng": -0.1436401,
     "phone": "01273 554161",
-    "website": "https://rotundacafebarbrighton.com/",
+    "website": "https://www.rotundacafebarbrighton.com/",
     "openingHours": {
       "sunday": "9 am–5 pm",
       "monday": "8 am–5 pm",
@@ -8689,7 +8689,7 @@
     "lat": 50.818111099999996,
     "lng": -0.1172806,
     "phone": "01273 694265",
-    "website": "http://www.saintgeorges.pub/",
+    "website": "https://www.saintgeorges.pub/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "12–11 pm",
@@ -8810,7 +8810,7 @@
     "lat": 50.82228,
     "lng": -0.14172099999999999,
     "phone": "01273 720689",
-    "website": "http://www.seven-stars.pub/",
+    "website": "http://seven-stars.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -8933,7 +8933,7 @@
     "lat": 50.83179,
     "lng": -0.145567,
     "phone": "01273 329444",
-    "website": "http://www.shakespeareshead.pub/",
+    "website": "https://www.shakespeareshead.pub/",
     "openingHours": {
       "sunday": "12–11:30 pm",
       "monday": "4–11:30 pm",
@@ -9060,7 +9060,7 @@
     "lat": 50.8291913,
     "lng": -0.135692,
     "phone": "01273 688891",
-    "website": "http://www.theshufflebar.co.uk/",
+    "website": "https://www.theshufflebar.co.uk/",
     "openingHours": {
       "sunday": "Closed",
       "monday": "6 pm–12 am",
@@ -9173,7 +9173,7 @@
     "lat": 50.819914,
     "lng": -0.12894239999999998,
     "phone": "01273 679927",
-    "website": "http://sidewinder.pub/",
+    "website": "https://www.sidewinder.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -9828,7 +9828,7 @@
     "lat": 50.826919399999994,
     "lng": -0.1670265,
     "phone": "01273 722846",
-    "website": "http://www.tapestryhove.co.uk/",
+    "website": "https://tapestryhove.co.uk/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "Closed",
@@ -10055,7 +10055,7 @@
     "lat": 50.8357318,
     "lng": 0.012769599999999999,
     "phone": "01273 472416",
-    "website": "http://www.abergavennyarms.com/",
+    "website": "https://abergavennyarms.com/",
     "openingHours": {
       "saturday": "12–10 pm",
       "sunday": "12–10 pm",
@@ -10262,7 +10262,7 @@
     "lat": 50.8346771,
     "lng": -0.1417506,
     "phone": "01273 101438",
-    "website": "http://theargylepub.co.uk/",
+    "website": "https://theargylepub.co.uk/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "3–11 pm",
@@ -10486,7 +10486,7 @@
     "lat": 50.826586299999995,
     "lng": -0.13680989999999998,
     "phone": "01273 689006",
-    "website": "http://www.thebasketmakers.pub/",
+    "website": "https://www.thebasketmakers.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "11 am–11 pm",
@@ -10932,7 +10932,7 @@
     "lat": 50.8379285,
     "lng": -0.12387279999999999,
     "phone": "01273 608565",
-    "website": "http://www.thebearpubbrighton.co.uk/",
+    "website": "http://www.thebearpubbrighton.co.uk/index",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12–11 pm",
@@ -11261,7 +11261,7 @@
     "lat": 50.825574599999996,
     "lng": -0.17519579999999998,
     "phone": "01273 983655",
-    "website": "http://www.thebetterhalfpub.co.uk/",
+    "website": "https://www.thebetterhalfpub.com/",
     "openingHours": {
       "sunday": "12–8:30 pm",
       "monday": "Closed",
@@ -11624,7 +11624,7 @@
     "lat": 50.824063599999995,
     "lng": -0.13866119999999998,
     "phone": null,
-    "website": "https://www.craftunionpubs.com/black-horse-brighton",
+    "website": "https://www.craftunionpubs.com/pubs/black-horse-brighton",
     "openingHours": null,
     "rating": 4.3,
     "reviewCount": 423,
@@ -11730,7 +11730,7 @@
     "lat": 50.8300651,
     "lng": -0.20856249999999998,
     "phone": "01273 416060",
-    "website": "http://theblueanchor.pub/",
+    "website": "https://www.theblueanchor.pub/",
     "openingHours": {
       "saturday": "12 pm–12 am",
       "sunday": "12–11 pm",
@@ -11843,7 +11843,7 @@
     "lat": 50.8254309,
     "lng": -0.1600477,
     "phone": "01273 327688",
-    "website": "http://www.bowstreetrunner.co.uk/",
+    "website": "https://www.bowstreetrunner.co.uk/",
     "openingHours": null,
     "rating": 4.7,
     "reviewCount": 220,
@@ -12178,7 +12178,7 @@
     "lat": 50.8243046,
     "lng": -0.16237469999999998,
     "phone": "01273 733984",
-    "website": "http://www.brunswickpub.co.uk/",
+    "website": "https://www.brunswickpub.co.uk/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -12412,7 +12412,7 @@
     "lat": 50.835284699999995,
     "lng": -0.1487357,
     "phone": "01273 556708",
-    "website": "http://www.thechimneyhousebrighton.co.uk/",
+    "website": "https://www.thechimneyhousebrighton.co.uk/",
     "openingHours": {
       "sunday": "12–9 pm",
       "monday": "12–11 pm",
@@ -12896,7 +12896,7 @@
     "lat": 50.8283524,
     "lng": -0.17910099999999998,
     "phone": "01273 206578",
-    "website": "http://www.connaughtpub.co.uk/",
+    "website": "https://www.connaughtpub.co.uk/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12–11 pm",
@@ -13021,7 +13021,7 @@
     "lat": 50.8291056,
     "lng": -0.1262083,
     "phone": "01273 009087",
-    "website": "https://theconstantservice.pub/",
+    "website": "https://www.theconstantservice.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -13139,7 +13139,7 @@
     "lat": 50.8212741,
     "lng": -0.1411575,
     "phone": "01273 329472",
-    "website": "http://cricketersbrighton.co.uk/",
+    "website": "https://www.cricketersbrighton.co.uk/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12 pm–12 am",
@@ -13366,7 +13366,7 @@
     "lat": 50.831843199999994,
     "lng": -0.1343942,
     "phone": null,
-    "website": "http://www.thedruids.co.uk/",
+    "website": "https://www.thedruids.co.uk/",
     "openingHours": {
       "sunday": "12 pm–3 am",
       "monday": "3 pm–3 am",
@@ -13490,7 +13490,7 @@
     "lat": 50.8276408,
     "lng": -0.14323629999999998,
     "phone": "01273 973546",
-    "website": "http://www.thedukeofwellingtonbrighton.co.uk/",
+    "website": "https://www.thedukeofwellingtonbrighton.co.uk/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12–11 pm",
@@ -13614,7 +13614,7 @@
     "lat": 50.8248306,
     "lng": -0.14218609999999998,
     "phone": "01273 722879",
-    "website": "http://www.earthandstars.pub/",
+    "website": "https://www.earthandstars.pub/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "12–11 pm",
@@ -13730,7 +13730,7 @@
     "lat": 50.7941565,
     "lng": 0.2161176,
     "phone": "01323 484442",
-    "website": "http://eightbellsjevington.com/",
+    "website": "https://eightbellsjevington.com/",
     "openingHours": {
       "saturday": "10 am–10 pm",
       "sunday": "10 am–8 pm",
@@ -13942,7 +13942,7 @@
     "lat": 50.82667,
     "lng": -0.1591628,
     "phone": "01273 325199",
-    "website": "http://www.thefarmhove.com/",
+    "website": "https://www.thefarmhove.com/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "Closed",
@@ -14060,7 +14060,7 @@
     "lat": 50.8328689,
     "lng": -0.2072543,
     "phone": "01273 419362",
-    "website": "https://thefoghornmicro.com/",
+    "website": "https://www.thefoghornmicro.com/",
     "openingHours": {
       "saturday": "12–10 pm",
       "sunday": "12–6 pm",
@@ -14511,7 +14511,7 @@
     "lat": 50.8344089,
     "lng": -0.1962996,
     "phone": "01273 419657",
-    "website": "http://thegardenbarhove.com/",
+    "website": "https://thegardenbarhove.com/",
     "openingHours": {
       "saturday": "12 pm–12 am",
       "sunday": "12–10 pm",
@@ -14884,7 +14884,7 @@
     "lat": 50.8360384,
     "lng": -0.1860739,
     "phone": "01273 329563",
-    "website": "https://thegeorgepayne.co.uk/",
+    "website": "https://www.thegeorgepayne.co.uk/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -15006,7 +15006,7 @@
     "lat": 50.8212921,
     "lng": -0.1420879,
     "phone": null,
-    "website": "http://www.goldenpineapple.party/",
+    "website": "https://www.goldenpineapple.party/",
     "openingHours": {
       "sunday": "4–10 pm",
       "monday": "5–11 pm",
@@ -15243,7 +15243,7 @@
     "lat": 50.8273757,
     "lng": -0.1380274,
     "phone": "07337 624877",
-    "website": "http://thegreendragonbtn.com/",
+    "website": "https://www.thegreendragonbtn.com/",
     "openingHours": {
       "sunday": "11:30 am–11 pm",
       "monday": "12 pm–12 am",
@@ -16080,7 +16080,7 @@
     "lat": 50.842473899999995,
     "lng": -0.1515126,
     "phone": "01273 044504",
-    "website": "https://www.hideawaybrighton.com/",
+    "website": "https://hideawaybrighton.com/",
     "openingHours": {
       "sunday": "9:30 am–7 pm",
       "monday": "Closed",
@@ -16196,7 +16196,7 @@
     "lat": 50.8219183,
     "lng": -0.1495253,
     "phone": "01273 763961",
-    "website": "http://www.theholeinthewall.net/",
+    "website": "https://www.theholeinthewall.net/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "12–11 pm",
@@ -16526,7 +16526,7 @@
     "lat": 50.821311099999996,
     "lng": -0.1433361,
     "phone": "01273 204045",
-    "website": "http://www.hoppolesbrighton.co.uk/",
+    "website": "https://hoppoles.pub/",
     "openingHours": {
       "sunday": "12 pm–2 am",
       "monday": "12 pm–2 am",
@@ -16640,7 +16640,7 @@
     "lat": 50.824759,
     "lng": -0.1431457,
     "phone": "01273 325793",
-    "website": "http://www.hope.pub/",
+    "website": "https://www.hope.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -17549,7 +17549,7 @@
     "lat": 50.834725,
     "lng": -0.12623299999999998,
     "phone": "01273 620855",
-    "website": "http://www.thelewesroadinn.co.uk/",
+    "website": "https://www.thelewesroadinn.co.uk/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -17804,7 +17804,7 @@
     "lat": 50.820721,
     "lng": -0.1347304,
     "phone": "01273 965484",
-    "website": "http://www.themarinetavern.co.uk/",
+    "website": "https://themarinetavern.co.uk/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–1 am",
@@ -17918,7 +17918,7 @@
     "lat": 50.8216816,
     "lng": -0.1391869,
     "phone": "01273 033156",
-    "website": "http://www.themarketinnbrighton.co.uk/",
+    "website": "https://www.themarketinnbrighton.co.uk/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "11 am–12 am",
@@ -18041,7 +18041,7 @@
     "lat": 50.8207477,
     "lng": -0.1356676,
     "phone": "01273 601450",
-    "website": "http://www.themuckyduck.org/",
+    "website": "https://www.themuckyduck.org/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -18728,7 +18728,7 @@
     "lat": 50.8057236,
     "lng": -0.057936299999999996,
     "phone": "01273 390635",
-    "website": "http://www.theploughinnrottingdean.co.uk/",
+    "website": "https://www.theploughinnrottingdean.co.uk/",
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12–11 pm",
@@ -18944,7 +18944,7 @@
     "lat": 50.8341856,
     "lng": -0.1787947,
     "phone": "01273 272212",
-    "website": "http://www.thepoets.pub/",
+    "website": "https://www.thepoets.pub/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -19073,7 +19073,7 @@
     "lat": 50.827147,
     "lng": -0.140792,
     "phone": "01273 447899",
-    "website": "http://www.thepondbrighton.com/",
+    "website": "https://www.thepondbrighton.com/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "12–11 pm",
@@ -19303,7 +19303,7 @@
     "lat": 50.833725699999995,
     "lng": -0.145448,
     "phone": "01273 112775",
-    "website": "http://www.theprestonvillearms.co.uk/",
+    "website": "https://www.theprestonvillearms.co.uk/",
     "openingHours": {
       "sunday": "12–10 pm",
       "monday": "4–11 pm",
@@ -19540,7 +19540,7 @@
     "lat": 50.8279061,
     "lng": -0.1361915,
     "phone": "01273 681055",
-    "website": "http://princegeorge.pub/",
+    "website": "http://www.princegeorge.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -19910,7 +19910,7 @@
     "lat": 50.8283023,
     "lng": -0.1414855,
     "phone": "01273 205800",
-    "website": "http://www.queensheadbrighton.pub/",
+    "website": "http://queensheadbrighton.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -20027,7 +20027,7 @@
     "lat": 50.8354384,
     "lng": -0.2061497,
     "phone": "01273 271220",
-    "website": "http://www.therailwayinnportslade.co.uk/",
+    "website": "https://www.therailwayinnportslade.co.uk/",
     "openingHours": {
       "saturday": "11 am–1 am",
       "sunday": "12–11 pm",
@@ -20157,7 +20157,7 @@
     "lat": 50.847320499999995,
     "lng": 0.0854308,
     "phone": "01273 858222",
-    "website": "http://www.raminn.co.uk/",
+    "website": "https://www.raminn.co.uk/",
     "openingHours": null,
     "rating": 4.2,
     "reviewCount": 1229,
@@ -20258,7 +20258,7 @@
     "lat": 50.824706899999995,
     "lng": -0.1554924,
     "phone": "01273 325645",
-    "website": "http://www.robinhoodbrighton.com/",
+    "website": "https://www.robinhoodbrighton.com/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -20599,7 +20599,7 @@
     "lat": 50.893615,
     "lng": -0.20678,
     "phone": "01273 857389",
-    "website": "http://www.royaloakpoynings.pub/",
+    "website": "https://www.royaloakpoynings.pub/",
     "openingHours": {
       "saturday": "12–11 pm",
       "sunday": "12–11 pm",
@@ -20835,7 +20835,7 @@
     "lat": 50.8246482,
     "lng": -0.1299039,
     "phone": "01273 933861",
-    "website": "https://www.thesettingsunpub.co.uk/",
+    "website": "https://www.thesettingsunpub.co.uk/index",
     "openingHours": null,
     "rating": 4.6,
     "reviewCount": 307,
@@ -20940,7 +20940,7 @@
     "lat": 50.888050799999995,
     "lng": -0.2287613,
     "phone": "01273 857382",
-    "website": "http://www.shepherdanddogpub.co.uk/",
+    "website": "https://www.shepherdanddogpub.co.uk/",
     "openingHours": {
       "saturday": "12–10 pm",
       "sunday": "12–8 pm",
@@ -21049,7 +21049,7 @@
     "lat": 50.823496999999996,
     "lng": -0.1573075,
     "phone": "01273 734806",
-    "website": "http://www.thesouthernbelle.co.uk/",
+    "website": "https://www.thesouthernbelle.co.uk/",
     "openingHours": null,
     "rating": 4.6,
     "reviewCount": 782,
@@ -21636,7 +21636,7 @@
     "lat": 50.8447636,
     "lng": -0.1553955,
     "phone": "01273 009589",
-    "website": "http://www.stationhotelpubandkitchen.co.uk/",
+    "website": "https://www.stationhotelpubandkitchen.co.uk/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "Closed",
@@ -22448,7 +22448,7 @@
     "lat": 50.825103899999995,
     "lng": -0.153648,
     "phone": "01273 721501",
-    "website": "http://www.templebarbrighton.co.uk/",
+    "website": "https://thetemplebar.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -22560,7 +22560,7 @@
     "lat": 50.858855399999996,
     "lng": 0.0702372,
     "phone": "01273 047298",
-    "website": "http://thetrevor.co.uk/",
+    "website": "https://www.thetrevor.co.uk/",
     "openingHours": {
       "saturday": "12–11 pm",
       "sunday": "12–10 pm",
@@ -22674,7 +22674,7 @@
     "lat": 50.8269996,
     "lng": -0.166413,
     "phone": "01273 009516",
-    "website": "http://www.thetubhove.com/",
+    "website": "https://thetubhove.com/",
     "openingHours": {
       "sunday": "2–9 pm",
       "monday": "Closed",
@@ -22910,7 +22910,7 @@
     "lat": 50.8419828,
     "lng": -0.1203457,
     "phone": null,
-    "website": "https://www.brightonsu.com/eatdrinkshop/thevenue/",
+    "website": null,
     "openingHours": {
       "sunday": "12–10:30 pm",
       "monday": "12–11 pm",
@@ -23022,7 +23022,7 @@
     "lat": 50.8359617,
     "lng": -0.2058361,
     "phone": "01273 420938",
-    "website": "http://victoriaportslade.co.uk/",
+    "website": "https://www.victoriaportslade.co.uk/",
     "openingHours": {
       "saturday": "10 am–1 am",
       "sunday": "12–11 pm",
@@ -23368,7 +23368,7 @@
     "lat": 50.8342922,
     "lng": -0.1713691,
     "phone": "01273 776307",
-    "website": "http://thewatchmakersarms.co.uk/",
+    "website": "https://www.thewatchmakersarms.co.uk/",
     "openingHours": {
       "sunday": "12–5 pm",
       "monday": "Closed",
@@ -23480,7 +23480,7 @@
     "lat": 50.818943,
     "lng": -0.12283699999999999,
     "phone": "07538 583806",
-    "website": "http://www.thewellbrighton.co.uk/kemptown",
+    "website": "https://www.thewellbrighton.co.uk/kemptown",
     "openingHours": {
       "sunday": "2–9 pm",
       "monday": "4–10 pm",
@@ -23830,7 +23830,7 @@
     "lat": 50.8261106,
     "lng": -0.1617785,
     "phone": "01273 736436",
-    "website": "http://www.wickinnbrighton.co.uk/",
+    "website": "http://www.thewick.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -23948,7 +23948,7 @@
     "lat": 50.825631099999995,
     "lng": -0.1488766,
     "phone": "01273 202475",
-    "website": "http://www.thewindmillbrighton.com/",
+    "website": "https://www.thewindmillbrighton.com/",
     "openingHours": {
       "sunday": "12–11 pm",
       "monday": "12–11 pm",
@@ -24069,7 +24069,7 @@
     "lat": 50.827178599999996,
     "lng": -0.1674667,
     "phone": "01273 942259",
-    "website": "http://www.tipsymares.co.uk/",
+    "website": "https://www.tipsymares.co.uk/",
     "openingHours": {
       "sunday": "12–8 pm",
       "monday": "3–10 pm",
@@ -24541,7 +24541,7 @@
     "lat": 50.826446499999996,
     "lng": -0.1373734,
     "phone": null,
-    "website": "http://www.vinestreettap.com/",
+    "website": null,
     "openingHours": {
       "sunday": "1–8 pm",
       "monday": "3–10 pm",
@@ -24650,7 +24650,7 @@
     "lat": 50.921048,
     "lng": -0.1158848,
     "phone": "01273 842006",
-    "website": "http://www.whitehorseditchling.com/",
+    "website": "https://www.whitehorseditchling.com/",
     "openingHours": {
       "saturday": "11 am–11 pm",
       "sunday": "11 am–11 pm",
@@ -25000,7 +25000,7 @@
     "lat": 50.8064408,
     "lng": 0.15646559999999998,
     "phone": "01323 870276",
-    "website": "http://www.wingrovehousealfriston.com/",
+    "website": "https://www.wingrovehousealfriston.com/",
     "openingHours": null,
     "rating": 4.6,
     "reviewCount": 354,
@@ -25102,7 +25102,7 @@
     "lat": 50.8327964,
     "lng": -0.1384261,
     "phone": "01273 692311",
-    "website": "http://worldsend.pub/",
+    "website": "https://www.worldsend.pub/",
     "openingHours": {
       "sunday": "12 pm–12 am",
       "monday": "12 pm–12 am",
@@ -25342,7 +25342,7 @@
     "lat": 50.828099599999994,
     "lng": -0.1357329,
     "phone": null,
-    "website": "http://www.yellowbook.bar/",
+    "website": "https://www.yellowbook.bar/",
     "openingHours": {
       "sunday": "4–11 pm",
       "monday": "4–11 pm",

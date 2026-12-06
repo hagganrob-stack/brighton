@@ -32,7 +32,7 @@ function Logo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
       srcSet="/logo-80.webp 1x, /logo-160.webp 2x, /logo-240.webp 3x"
       width={80}
       height={80}
-      alt=""
+      alt="The Brighton Beer Guide logo"
       fetchPriority={size === 'sm' ? 'high' : 'low'}
       loading={size === 'sm' ? 'eager' : 'lazy'}
       className={size === 'sm' ? 'h-14 w-14 shrink-0 sm:h-16 sm:w-16' : 'h-16 w-16 shrink-0'}

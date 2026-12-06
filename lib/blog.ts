@@ -8,6 +8,8 @@ import { EDITOR } from './author';
 export type Faq = { q: string; a: string };
 export type PostMeta = {
   title: string;
+  /** Page heading; defaults to the title. Kept different from the <title> tag. */
+  h1: string;
   description: string;
   slug: string;
   date: string;
@@ -51,6 +53,7 @@ function load(file: string): Post {
   const words = countWords(body);
   return {
     title: String(data.title),
+    h1: String(data.h1 ?? data.title),
     description: String(data.description),
     slug,
     date: String(data.date),

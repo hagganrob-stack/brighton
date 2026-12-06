@@ -27,7 +27,7 @@ export function CityMap({
   const src = labels ? '/maps/home.svg' : full ? '/maps/full.svg' : '/maps/central.svg';
   return (
     <div className={`relative ${className}`} style={{ aspectRatio: `${MAP_W} / ${H}` }} aria-hidden="true">
-      <img src={src} alt="" width={MAP_W} height={H} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full" />
+      <img src={src} alt="Map of pubs in Brighton and Hove" width={MAP_W} height={H} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full" />
       {lit.length > 0 && (
         <svg viewBox={`0 0 ${MAP_W} ${H}`} className="absolute inset-0 h-full w-full" focusable="false">
           <defs>

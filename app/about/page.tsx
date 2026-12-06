@@ -6,7 +6,7 @@ import { Breadcrumbs, Eyebrow, Hero, JsonLd } from '@/components/ui';
 
 export const metadata = meta(
   '/about',
-  'Meet Dean James: The Man Behind Brighton Beer Guide',
+  'About Dean James and the Brighton Beer Guide',
   'Meet Dean James, the beer, food and football lover behind Brighton Beer Guide, and see how the guide checks every pub it lists.',
 );
 

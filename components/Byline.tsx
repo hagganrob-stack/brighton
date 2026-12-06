@@ -9,7 +9,7 @@ export function Byline({ checked, label }: { checked: string; /** Replaces "Deta
   return (
     <div className="mb-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-line py-4 text-sm">
       <div className="flex items-center gap-3">
-        <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={40} height={40} alt="" loading="lazy" className="h-10 w-10 rounded-full object-cover ring-2 ring-white" />
+        <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={40} height={40} alt="Dean James" loading="lazy" className="h-10 w-10 rounded-full object-cover ring-2 ring-white" />
         <p className="leading-tight">
           <span className="text-muted">Compiled by </span>
           <Link href="/about#dean-james" rel="author" className="font-semibold text-navy hover:text-blue">

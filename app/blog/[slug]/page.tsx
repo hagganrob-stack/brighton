@@ -26,7 +26,10 @@ export default async function BlogPost({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   const content = await renderPost(post.body);
-  const more = getPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
+  // The next three posts in the list (wrapping round), so every post is linked from three others.
+  const all = getPosts();
+  const at = all.findIndex((p) => p.slug === post.slug);
+  const more = [1, 2, 3].map((n) => all[(at + n) % all.length]).filter((p) => p.slug !== post.slug);
   return (
     <>
       <JsonLd data={[blogPostingSchema(post), ...(post.faqs.length ? [faqSchema(post.faqs)] : [])]} />
@@ -34,11 +37,11 @@ export default async function BlogPost({ params }: Props) {
       <article className="mx-auto max-w-3xl">
         <header>
           <Eyebrow>{BLOG_NAME}</Eyebrow>
-          <h1 className="text-4xl font-extrabold leading-[1.08] sm:text-5xl">{post.title}</h1>
+          <h1 className="text-4xl font-extrabold leading-[1.08] sm:text-5xl">{post.h1}</h1>
           <p className="mt-5 text-xl text-muted">{post.description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-line py-4 text-sm">
             <span className="flex items-center gap-3">
-              <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={40} height={40} alt="" className="h-10 w-10 rounded-full object-cover" />
+              <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={40} height={40} alt="Dean James" className="h-10 w-10 rounded-full object-cover" />
               <span className="leading-tight">
                 <span className="text-muted">By </span>
                 <Link href="/about#dean-james" rel="author" className="font-semibold text-navy hover:text-blue">
