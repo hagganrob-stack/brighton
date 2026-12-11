@@ -359,6 +359,7 @@ function partyPage(): XPage {
       { href: '/brighton-pub-crawl', label: 'Brighton pub crawl' },
       { href: '/night-out-in-brighton', label: 'A night out in Brighton' },
       { href: '/pubs-in-the-lanes-brighton', label: 'Pubs in the Lanes' },
+      { href: '/blog/function-rooms-brighton', label: 'Function rooms in Brighton' },
     ],
   };
 }

@@ -343,6 +343,7 @@ function build(): Guide[] {
           ? [{ q: 'Where can I find open mic nights in Brighton?', a: `${listJoin(openMic.map((p) => p.name))} mention open mic nights on their own websites. Nights and sign-up rules change, so check with the pub before you take your guitar along.` }]
           : []),
       ],
+      links: [{ href: '/blog/comedy-night-brighton', label: 'Comedy nights in Brighton' }, { href: '/blog/cabaret-brighton', label: 'Cabaret in Brighton' }],
       related: ['night-out-in-brighton', 'pubs-in-brighton', 'pub-quiz-brighton', 'pubs-in-the-lanes-brighton', 'pubs-showing-football-brighton'],
     },
     // A04 ------------------------------------------------------------------------------------------
@@ -379,6 +380,7 @@ function build(): Guide[] {
           q: `Which Brighton pubs run a quiz on ${d}?`,
           a: `${listJoin(list.map((p) => p.name))} ${list.length === 1 ? 'mentions' : 'mention'} a ${d} quiz on ${list.length === 1 ? 'its' : 'their'} own website${list.length === 1 ? '' : 's'}. Quiz nights can move or take breaks, so check with the pub before you go.`,
         })),
+      links: [{ href: '/blog/bingo-brighton', label: 'Bingo in Brighton' }],
       related: ['pubs-in-brighton', 'pubs-with-live-music-in-brighton', 'night-out-in-brighton', 'brighton-pubs-with-food', 'kemp-town-pubs'],
     },
     // A07 ------------------------------------------------------------------------------------------
@@ -435,6 +437,7 @@ function build(): Guide[] {
         ...(cocktail.some((p) => has(p, 'happyHour')) ? [{ q: 'Which Brighton cocktail bars have a happy hour?', a: `${listJoin(cocktail.filter((p) => has(p, 'happyHour')).map((p) => p.name))} mention a happy hour on their own websites. Times and deals change, so check the bar's site before you go.` }] : []),
         { q: 'Are there cocktail bars in the Lanes?', a: `Yes. ${plural(cocktail.filter((p) => p.area === 'the-lanes').length, 'cocktail bar', 'cocktail bars')} in this guide ${cocktail.filter((p) => p.area === 'the-lanes').length === 1 ? 'is' : 'are'} in the Lanes, including ${names(cocktail.filter((p) => p.area === 'the-lanes'))}.` },
       ],
+      links: [{ href: '/blog/cocktail-bars-hove', label: 'Cocktail bars in Hove' }, { href: '/blog/cocktail-making-brighton', label: 'Cocktail making in Brighton' }],
       related: ['happy-hour-brighton', 'night-out-in-brighton', 'pubs-in-the-lanes-brighton', 'pubs-in-brighton', 'craft-beer-brighton'],
     },
     // A10 ------------------------------------------------------------------------------------------
@@ -513,6 +516,7 @@ function build(): Guide[] {
           ? [{ q: 'Are there brewery taprooms in Brighton?', a: `Yes. ${listJoin(craft.filter((p) => has(p, 'brewery') || /tap ?room/i.test(p.name + (p.features.craftBeer.evidence?.quote ?? ''))).map((p) => p.name))} describe themselves as taprooms or brew on site, according to their websites.` }]
           : []),
       ],
+      links: [{ href: '/blog/real-ale-pubs-brighton', label: 'Real ale pubs in Brighton' }],
       related: ['pubs-in-brighton', 'brighton-pub-crawl', 'pubs-near-brighton-station', 'pubs-and-bars-in-hove', 'best-cocktail-bars-in-brighton'],
     },
     // A14 ------------------------------------------------------------------------------------------
@@ -618,6 +622,7 @@ function build(): Guide[] {
         { q: 'Where can I get a vegan Sunday roast in Brighton?', a: `${listJoin(roast.filter((p) => has(p, 'veganOptions')).map((p) => p.name)) || 'Few pubs say so explicitly'}: these pubs mention both roasts and vegan options on their websites. Check the menu before you book.` },
         { q: 'Do I need to book a Sunday roast in Brighton?', a: `It's wise. Popular roast pubs such as ${names(roast)} often fill up on Sundays. Most take bookings through their websites or by phone.` },
       ],
+      links: [{ href: '/blog/sunday-lunch-hove', label: 'Sunday lunch in Hove' }],
       related: ['brighton-pubs-with-food', 'vegan-pubs-brighton', 'dog-friendly-pubs-brighton', 'pubs-in-brighton', 'pubs-and-bars-in-hove'],
     },
     // A18 ------------------------------------------------------------------------------------------
