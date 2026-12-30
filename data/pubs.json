@@ -5238,11 +5238,8 @@
         "evidence": null
       },
       "brewery": {
-        "value": "yes",
-        "evidence": {
-          "url": "https://www.handbrewco.com/venues",
-          "quote": "In 2026, we opened our brewery taproom, Yard by Hand Brew Co."
-        }
+        "value": "unknown",
+        "evidence": null
       }
     },
     "featuresSource": "own website (1 page)",

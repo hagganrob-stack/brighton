@@ -62,6 +62,8 @@ export function metres(a: { lat: number; lng: number }, b: { lat: number; lng: n
 }
 const walkMins = (m: number) => Math.max(1, Math.round(m / 80));
 const has = (p: Pub, k: FeatureKey) => p.features[k]?.value === 'yes';
+// The Hand in Hand's quote is about its brewery's taproom in Worthing, not the pub.
+const isTaproom = (p: Pub) => has(p, 'brewery') || (p.slug !== 'hand-in-hand' && /tap ?room/i.test(p.name + (p.features.craftBeer.evidence?.quote ?? '')));
 const names = (list: Pub[], n = 3) => listJoin(list.slice(0, n).map((p) => p.name));
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 export function listJoin(items: string[], conj = 'and') {
@@ -512,8 +514,8 @@ function build(): Guide[] {
       howWeChose: `A venue is included when its own website mentions craft beer, craft taps or a taproom. Ranking is by Google rating weighted by review count.`,
       faqs: [
         { q: 'Where can I find craft beer in Brighton?', a: `${craft.length} pubs and bars in this guide mention craft beer on their websites. The highest rated include ${names(craft)}. Many also serve cask ale, noted in each entry.` },
-        ...(craft.some((p) => has(p, 'brewery') || /tap ?room/i.test(p.name + (p.features.craftBeer.evidence?.quote ?? '')))
-          ? [{ q: 'Are there brewery taprooms in Brighton?', a: `Yes. ${listJoin(craft.filter((p) => has(p, 'brewery') || /tap ?room/i.test(p.name + (p.features.craftBeer.evidence?.quote ?? ''))).map((p) => p.name))} describe themselves as taprooms or brew on site, according to their websites.` }]
+        ...(craft.some((p) => isTaproom(p))
+          ? [{ q: 'Are there brewery taprooms in Brighton?', a: `Yes. ${listJoin(craft.filter((p) => isTaproom(p)).map((p) => p.name))} describe themselves as taprooms or brew on site, according to their websites.` }]
           : []),
       ],
       links: [{ href: '/blog/real-ale-pubs-brighton', label: 'Real ale pubs in Brighton' }],

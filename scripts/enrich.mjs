@@ -7,6 +7,12 @@ import { createRequire } from 'node:module';
 import { detectAll, FEATURES } from './lib/detect.mjs';
 import { readJson, writeJson } from './lib/util.mjs';
 
+// Matches read by hand and found to be about somewhere else (slug -> features to leave as unknown).
+const CORRECTIONS = {
+  // The match is Hand Brew Co's taproom, which is in Worthing, not this pub.
+  'hand-in-hand': ['brewery'],
+};
+
 const REFETCH = process.argv.includes('--refetch');
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1];
 const SITE_DIR = 'data/raw/sites';
@@ -206,6 +212,7 @@ async function main() {
       try {
         const res = await enrichOne(pub);
         const { _source, _checkedAt, ...features } = res;
+        for (const key of CORRECTIONS[pub.slug] ?? []) features[key] = { value: 'unknown', evidence: null };
         pub.features = features;
         pub.featuresSource = _source;
         pub.detailsCheckedAt = _checkedAt;
