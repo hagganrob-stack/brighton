@@ -230,7 +230,7 @@ const SPOKE_IMAGE: Record<string, string> = {
 };
 
 function ChristmasBlock() {
-  const { inSeason, endsAt } = christmasSeason();
+  const { inSeason } = christmasSeason();
   if (!inSeason) return null;
   return (
     <>
@@ -274,7 +274,6 @@ function ChristmasBlock() {
           })}
         </ul>
       </section>
-      <script dangerouslySetInnerHTML={{ __html: `if(Date.now()>=${endsAt})document.getElementById('christmas-home').remove()` }} />
     </>
   );
 }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { areas, ROUNDUPS, pubs, roundupPath, areaPath } from '@/lib/data';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 import { GUIDES, guidePath, guideMenu } from '@/lib/guides';
+import { christmasSeason } from '@/lib/christmas';
 import './globals.css';
 
 const bricolage = localFont({
@@ -49,9 +50,13 @@ const NAV = [
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const season = christmasSeason();
   return (
-    <html lang="en-GB" className={bricolage.variable}>
+    <html lang="en-GB" className={bricolage.variable} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        {/* Marks the season as over from 1 January; globals.css then hides the homepage block. An attribute on
+            <html> survives React's hydration, where removing the block itself does not. */}
+        {season.inSeason && <script dangerouslySetInnerHTML={{ __html: `if(Date.now()>=${season.endsAt})document.documentElement.dataset.xmas='over'` }} />}
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-paper focus:px-3 focus:py-2">
           Skip to content
         </a>

@@ -113,3 +113,8 @@ button:focus-visible {
 @utility panel-grad {
   background-image: linear-gradient(135deg, #f8fafc 0%, #eef4fd 60%, #e3edfb 100%);
 }
+
+/* Set from 1 January by the script in layout.tsx. */
+[data-xmas='over'] #christmas-home {
+  display: none;
+}
