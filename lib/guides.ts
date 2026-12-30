@@ -244,7 +244,7 @@ function build(): Guide[] {
       h1: 'Pubs in Brighton: The Complete Guide',
       description: `Pubs in Brighton & Hove, area by area: ${T} pubs and bars across ${areas.length} neighbourhoods, with hours, maps and facilities each pub confirms itself.`,
       kicker: `${T} pubs · ${areas.length} areas`,
-      image: 'pubs',
+      image: 'palace-pier',
       list: all,
       groups: [
         { id: 'top-rated', heading: 'Twelve of the highest-rated pubs in Brighton', pubs: [...all].sort((a, b) => weight(b) - weight(a)).slice(0, 12) },
@@ -392,7 +392,7 @@ function build(): Guide[] {
       h1: 'Beach Bars and Seafront Pubs in Brighton',
       description: `Brighton beach bars and seafront pubs in Brighton & Hove, East Sussex: ${onFront.length} on the seafront itself and ${nearFront.length} more a short walk back from the beach, mapped.`,
       kicker: 'Brighton & Hove seafront',
-      image: 'seafront',
+      image: 'deckchairs',
       list: [...onFront, ...nearFront],
       groups: [
         { id: 'on-the-seafront', heading: 'Bars on Brighton beach and the seafront', intro: 'These have addresses on the seafront itself: King\'s Road, Madeira Drive, Marine Parade or Hove\'s seafront terraces.', pubs: onFront },
@@ -713,7 +713,7 @@ function build(): Guide[] {
       h1: 'A Night Out in Brighton',
       description: `Plan a night out in Brighton: well-rated pubs for early pints, pubs with food for dinner, and ${late.length} pubs and bars listed as open past midnight.`,
       kicker: 'Pubs, food and late bars',
-      image: 'live-music',
+      image: 'gig-crowd',
       list: rank(pubs),
       groups: [
         { id: 'early', heading: 'Early pints', intro: 'Well-rated pubs in the Lanes and North Laine to start the night.', pubs: rank(pubs.filter((p) => ['the-lanes', 'north-laine'].includes(p.area) && /pub/i.test(p.googleType || ''))).slice(0, 6) },

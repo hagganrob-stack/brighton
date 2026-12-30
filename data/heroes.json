@@ -67,15 +67,15 @@
   "beer-gardens": {
     "wide": [
       0,
-      600,
-      6339,
-      3136
+      300,
+      3169,
+      1568
     ],
     "tall": [
-      1700,
+      850,
       0,
-      4865,
-      4220
+      2432,
+      2110
     ],
     "alt": "Friends clinking glasses of beer over plates of food at an outdoor table",
     "credit": null
@@ -260,5 +260,106 @@
     ],
     "alt": "A red Christmas cocktail with a sugared rim in front of a lit Christmas tree",
     "credit": null
+  },
+  "gig-crowd": {
+    "wide": [
+      0,
+      420,
+      2352,
+      1361
+    ],
+    "tall": [
+      729,
+      0,
+      1905,
+      1568
+    ],
+    "alt": "A crowd with their hands in the air at a gig, silhouetted against golden stage lights",
+    "credit": null,
+    "position": "50% 60%"
+  },
+  "brighton-pier": {
+    "wide": [
+      0,
+      130,
+      2212,
+      1015
+    ],
+    "tall": [
+      370,
+      0,
+      1614,
+      1659
+    ],
+    "alt": "People strolling along Brighton Pier on a clear day, with the big Brighton Pier sign above them",
+    "credit": null,
+    "position": "50% 0%"
+  },
+  "painted-huts": {
+    "wide": [
+      0,
+      100,
+      2332,
+      1033
+    ],
+    "tall": [
+      640,
+      0,
+      1816,
+      1568
+    ],
+    "alt": "A row of wooden huts painted purple, yellow, pink and teal, strung with light bulbs",
+    "credit": null,
+    "position": "50% 25%"
+  },
+  "deckchairs": {
+    "wide": [
+      0,
+      720,
+      2448,
+      1699
+    ],
+    "tall": [
+      612,
+      0,
+      2448,
+      2448
+    ],
+    "alt": "Two blue and white striped deckchairs facing the sea on Brighton's pebble beach",
+    "credit": null,
+    "position": "50% 58%"
+  },
+  "west-pier": {
+    "wide": [
+      0,
+      880,
+      1568,
+      1507
+    ],
+    "tall": [
+      0,
+      130,
+      1568,
+      2221
+    ],
+    "alt": "The ruined West Pier in Brighton reflected in still water at sunset, with birds flying over",
+    "credit": null
+  },
+  "palace-pier": {
+    "wide": [
+      0,
+      600,
+      2352,
+      1541
+    ],
+    "tall": [
+      647,
+      0,
+      1823,
+      1568
+    ],
+    "alt": "Brighton Palace Pier at dusk, its red and gold sign between two flags, with people along the deck",
+    "credit": null,
+    "position": "50% 100%"
   }
 }
