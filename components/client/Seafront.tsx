@@ -60,6 +60,7 @@ export function SeafrontControls({ total, children }: { total: number; children:
           <input
             id="sky-time"
             type="range"
+            className="max-w-md"
             min={FROM}
             max={TO}
             step={15}
@@ -68,7 +69,7 @@ export function SeafrontControls({ total, children }: { total: number; children:
             aria-valuetext={at != null ? `${clock(at)}${open != null ? `, ${open} pubs open` : ''}` : undefined}
           />
         </label>
-        <p className="flex justify-between text-sm font-medium">
+        <p className="flex max-w-md justify-between text-sm font-medium">
           <span>8am</span>
           {isNow ? (
             <span>Drag the sun through the day</span>
