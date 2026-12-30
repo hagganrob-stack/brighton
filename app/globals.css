@@ -595,3 +595,8 @@ dialog {
 [data-xmas='over'] #christmas-home {
   display: none;
 }
+
+/* Set from 1 January by the script in layout.tsx. */
+[data-xmas='over'] #christmas-home {
+  display: none;
+}
