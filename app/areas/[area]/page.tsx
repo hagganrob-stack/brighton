@@ -1,10 +1,12 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MapPin } from 'lucide-react';
 import { AREA_GUIDE, areas, getArea, pubsInArea, ROUNDUPS, pubsWith, MIN_COMBO, monthYear, lastChecked, areaPath } from '@/lib/data';
 import { meta, areaTitle, areaDescription } from '@/lib/seo';
 import { itemListSchema } from '@/lib/schema';
-import { AreaMap, Breadcrumbs, JsonLd, LinkPills, PageHeader, PubGrid, SectionHeading } from '@/components/ui';
-import { CityMap } from '@/components/CityMap';
+import { Breadcrumbs, NextUp, JsonLd, LinkPills, PageHeader, PubGrid, SectionHeading } from '@/components/ui';
+import { HomeMap } from '@/components/client/HomeMap';
+import { LocalMap } from '@/components/LocalMap';
 import { Byline } from '@/components/Byline';
 import { webPageSchema } from '@/lib/author';
 
@@ -41,7 +43,7 @@ export default async function AreaPage({ params }: Props) {
         kicker="Brighton & Hove"
         title={`Pubs in ${a.name}`}
         icon={MapPin}
-        art={<CityMap id="area-map" eager highlightArea={a.slug} className="w-full" />}
+        art={<LocalMap pubs={list} aspect={1.05} className="absolute! inset-0" />}
         stats={[
           { value: list.length, label: list.length === 1 ? 'pub' : 'pubs & bars' },
           { value: confirmed, label: 'with confirmed facilities' },
@@ -57,34 +59,38 @@ export default async function AreaPage({ params }: Props) {
       <Byline checked={lastChecked} />
 
       {featureLinks.length > 0 && (
-        <section aria-labelledby="area-features" className="mb-12">
-          <SectionHeading id="area-features" eyebrow="Feature guides">
+        <section aria-labelledby="area-features" className="mb-20">
+          <SectionHeading id="area-features">
             Popular in {a.name}
           </SectionHeading>
           <LinkPills label={`Feature guides for ${a.name}`} links={featureLinks} />
         </section>
       )}
 
-      <section aria-labelledby="area-pubs" className="mb-14">
+      <section aria-labelledby="area-pubs">
         <SectionHeading id="area-pubs" eyebrow="Ranked by Google rating">
           All {list.length} pubs in {a.name}
         </SectionHeading>
         <PubGrid pubs={list} ranked />
       </section>
 
-      <section aria-labelledby="area-map" className="mb-14">
-        <SectionHeading id="area-map" eyebrow="Find your way">
+      <section aria-labelledby="area-map" className="mt-20">
+        <SectionHeading
+          id="area-map"
+          action={
+            <Link href={`/pub-finder?area=${a.slug}`} className="btn btn-line">
+              Filter these pubs
+            </Link>
+          }
+        >
           Map of {a.name}
         </SectionHeading>
-        <AreaMap points={list} title={`Map of ${a.name.startsWith('The ') ? a.name : `the ${a.name} area`}, Brighton & Hove`} />
+        <div className="overflow-hidden rounded-[2rem] bg-blue">
+          <HomeMap area={a.slug} />
+        </div>
       </section>
 
-      <section aria-labelledby="other-areas">
-        <SectionHeading id="other-areas" eyebrow="Keep exploring">
-          Other areas
-        </SectionHeading>
-        <LinkPills label="Other areas" links={others.map((o) => ({ href: areaPath(o.slug), text: o.name, count: pubsInArea(o.slug).length }))} />
-      </section>
+      <NextUp id="other-areas" title="Other areas" links={others.map((o) => ({ href: areaPath(o.slug), label: o.name }))} />
     </>
   );
 }

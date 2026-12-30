@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry('/', 1),
     entry('/guides', 0.8),
+    entry('/pub-finder', 0.8),
     ...CHRISTMAS_PAGES.map((p) => entry(p.path, 0.8, new Date(lastReviewed(p.listed)))),
     entry('/areas', 0.7),
     entry('/about', 0.3),

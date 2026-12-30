@@ -1,18 +1,28 @@
 import Link from 'next/link';
+import { Mat } from '@/components/Mat';
+import { PageHeader } from '@/components/ui';
 
 export const metadata = { title: 'Page not found', robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl py-24 text-center">
-      <p className="font-display text-7xl font-bold text-slate-200">404</p>
-      <h1 className="mt-4 text-4xl font-extrabold leading-[1.05]">Last orders: page not found</h1>
-      <p className="mt-4 text-muted">That page doesn&apos;t exist, or the pub may have left the guide.</p>
-      <p className="mt-8">
-        <Link href="/" className="rounded-full bg-blue px-6 py-3 font-semibold text-white hover:bg-blue-deep">
-          Back to the guide
-        </Link>
-      </p>
-    </div>
+    <>
+      <div className="bleed on-blue crumbs" />
+      <PageHeader
+        title="Last orders: page not found"
+        intro={<p>That page doesn&apos;t exist, or the pub may have left the guide. The next one&apos;s only round the corner.</p>}
+        art={<Mat slug="not-found" name="Closed" ring className="absolute inset-0 m-auto w-60 rotate-[-10deg] lg:w-96" />}
+        actions={
+          <>
+            <Link href="/" className="btn btn-yellow">
+              Back to the guide
+            </Link>
+            <Link href="/pub-finder" className="btn btn-line">
+              Find a pub
+            </Link>
+          </>
+        }
+      />
+    </>
   );
 }

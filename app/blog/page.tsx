@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, Clock } from 'lucide-react';
-import { BLOG_NAME, BLOG_PATH, blogSchema, getPosts, longDate, postPath } from '@/lib/blog';
+import { BLOG_NAME, BLOG_PATH, blogSchema, getPosts, longDate, postPath, postPubs } from '@/lib/blog';
+import { pubs, rank } from '@/lib/data';
 import { meta } from '@/lib/seo';
 import { itemListSchema } from '@/lib/schema';
 import { webPageSchema } from '@/lib/author';
-import { Breadcrumbs, JsonLd, PageHeader } from '@/components/ui';
+import { Breadcrumbs, JsonLd, MatStack, MatWall, PageHeader } from '@/components/ui';
 
 export const metadata = meta(
   BLOG_PATH,
@@ -27,23 +27,25 @@ export default function BlogIndex() {
       <PageHeader
         kicker="Brighton pubs and beer, by Dean James"
         title={BLOG_NAME}
+        art={<MatWall pubs={rank(pubs).slice(40, 60)} />}
         intro={<p>The Brighton Beer Blog is where Dean James, our founder and editor, writes about Brighton&apos;s pubs and beer: opinions, arguments and lists. Every fact about a named pub comes from the pub&apos;s own website or its Google listing, and each post links to its sources.</p>}
       />
-      <h2 className="mb-5 text-2xl font-bold sm:text-3xl">Latest posts on The Brighton Beer Blog</h2>
-      <ul className="grid gap-5 md:grid-cols-2">
-        {posts.map((p) => (
-          <li key={p.slug}>
-            <Link href={postPath(p.slug)} className="card card-hover group flex h-full flex-col rounded-2xl p-6">
-              <span className="flex items-center gap-3 text-sm text-muted">
-                <time dateTime={p.date}>{longDate(p.date)}</time>
-                <span className="inline-flex items-center gap-1">
-                  <Clock aria-hidden="true" className="h-3.5 w-3.5" /> {p.readMins} min read
+      <h2 className="mb-8 text-3xl leading-[1.08] sm:text-[2.6rem]">Latest posts on The Brighton Beer Blog</h2>
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {posts.map((p, i) => (
+          <li key={p.slug} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+            <Link
+              href={postPath(p.slug)}
+              prefetch={false}
+              className={`group flex h-full flex-col justify-between gap-10 rounded-[2rem] p-6 sm:p-7 ${i === 0 ? 'on-blue md:min-h-96' : i === 1 ? 'on-yellow md:min-h-96' : 'card card-hover'}`}
+            >
+              <MatStack pubs={postPubs(p).slice(0, i < 2 ? 5 : 4)} className={i < 2 ? 'h-14 w-14 lg:h-22 lg:w-22' : 'h-14 w-14'} />
+              <span className="block">
+                <span className={i < 2 ? '' : 'text-muted'}>
+                  <time dateTime={p.date}>{longDate(p.date)}</time>, {p.readMins} min read
                 </span>
-              </span>
-              <h3 className="mt-2 font-display text-xl font-bold leading-snug text-navy group-hover:text-blue">{p.title}</h3>
-              <p className="mt-2 flex-1 text-muted">{p.description}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue">
-                Read the post <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <h3 className={`mt-1.5 leading-[1.12] ${i < 2 ? 'text-3xl sm:text-[2.6rem]' : 'text-2xl group-hover:text-blue'}`}>{p.title}</h3>
+                <span className="mt-2.5 block">{p.description}</span>
               </span>
             </Link>
           </li>

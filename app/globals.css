@@ -1,115 +1,597 @@
 @import 'tailwindcss';
 
+/* Seaside poster meets beermat. The logo's own colours in flat fields: Albion blue leads, white carries the
+   reading, beer yellow is the accent. Coral (deckchairs) and turquoise (the seafront railings) are for artwork. */
 @theme {
-  /* Clean palette: white surfaces, near-black text, royal blue as the single accent.
-     Every text colour here is 4.5:1 or better on white. */
-  --color-blue: #0057b8; /* accent: links, buttons, highlights (6.9:1 on white) */
-  --color-blue-deep: #00468f; /* hover */
-  --color-blue-soft: #eaf2fc; /* tints behind blue icons/chips */
-  --color-navy: #0b1631; /* headings */
-  --color-ink: #1e293b; /* body text (slate-800) */
-  --color-muted: #64748b; /* secondary text (slate-500, 4.8:1) */
-  --color-line: #e2e8f0; /* hairline borders (slate-200) */
-  --color-canvas: #f8fafc; /* subtle section background (slate-50) */
+  --color-blue: #0057b8; /* 6.9:1 on white */
+  --color-blue-deep: #063f8c;
+  --color-blue-soft: #e2effc;
+  --color-yellow: #ffc93c;
+  --color-coral: #ee5a3c; /* artwork only, never small text */
+  --color-turq: #0f8f8a;
+  --color-navy: #0b1f3a; /* headings, text on yellow */
+  --color-ink: #24344d; /* body text */
+  --color-muted: #52617a; /* secondary text, 6.3:1 on white */
+  --color-line: #d5dfeb;
+  --color-canvas: #fff5dc; /* the foam: warm quiet fill */
   --color-paper: #ffffff;
-  --color-star: #f5b301; /* rating star (decorative only) */
+  --color-star: #ffb800;
   --color-negative: #b42318;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04);
-  --shadow-lift: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.18);
+  --font-display: var(--font-caprasimo), 'Cooper Black', 'Rockwell Extra Bold', serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --spacing-15: 3.75rem;
 }
 
 html {
-  background: var(--color-paper);
+  background: #fff;
   color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 7rem;
 }
-
 body {
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
   line-height: 1.6;
-  background: var(--color-paper);
+  background: #fff;
+  overflow-x: clip;
+  --map-land: #0b5fc4;
+  --map-sea: #063f8c;
+  --map-park: #1673c9;
+}
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
+  }
 }
 
-/* Large display headings: keep line-height >= 1.05 (tighter values measurably hurt Lighthouse). */
 @layer base {
   h1,
   h2,
-  h3 {
+  h3,
+  .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    color: var(--color-navy);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--head, var(--color-navy));
+  }
+  button,
+  summary,
+  [role='option'] {
+    cursor: pointer;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--color-blue);
-  outline-offset: 2px;
-  border-radius: 6px;
+/* Caprasimo has one weight: weight utilities on headings must not fake a bolder one. */
+h1,
+h2,
+h3,
+.font-display {
+  font-weight: 400 !important;
 }
 
+:focus-visible {
+  outline: 3px solid var(--focus, var(--color-blue));
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-navy);
+}
 .prose-pub p + p {
   margin-top: 1rem;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+.no-bar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
-/* Card surface: white fading to a pale blue, a soft blue light from the top-right corner and a thin
-   decorative ring for shape. Static gradients only (no blur/filters), so it is cheap to render. */
-@utility card {
+@layer components {
+.map-ink {
+  background: var(--map-land);
+}
+/* ---- Page grid: children sit in a 1200px column; .bleed runs to the edges ---- */
+#main {
+  display: grid;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 75rem) minmax(1rem, 1fr);
+  align-content: start;
+  margin-top: -5.75rem; /* the first band slides under the floating header */
+}
+#main > * {
+  grid-column: 2;
+  min-width: 0;
+}
+#main > .bleed {
+  grid-column: 1 / -1;
+}
+.wrap {
+  width: min(75rem, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---- Bands ---- */
+.on-blue {
+  --head: #fff;
+  --eyebrow: #ffe08a;
+  --focus: #ffe08a;
+  background: var(--color-blue);
+  color: #fff;
+}
+.on-yellow {
+  --eyebrow: var(--color-navy);
+  --focus: var(--color-navy);
+  background: var(--color-yellow);
+  color: var(--color-navy);
+}
+.crumbs {
+  padding-top: 7.25rem;
+  & a {
+    color: #fff;
+  }
+}
+.page-head {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  border: 1px solid var(--color-line);
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(110% 85% at 100% 0%, rgb(0 87 184 / 0.1) 0%, rgb(0 87 184 / 0.04) 38%, transparent 62%),
-    linear-gradient(180deg, #ffffff 35%, #f1f6fd 100%);
-  box-shadow:
-    0 1px 2px rgb(15 23 42 / 0.04),
-    0 10px 28px -18px rgb(0 87 184 / 0.35);
-
-  &::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: -72px;
-    right: -72px;
-    width: 190px;
-    height: 190px;
-    border-radius: 9999px;
-    border: 1px solid rgb(0 87 184 / 0.12);
-    box-shadow: 0 0 0 26px rgb(0 87 184 / 0.035);
-    pointer-events: none;
+  padding-top: 1.5rem;
+  padding-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
+}
+.head-art {
+  position: relative;
+  margin-top: 2.5rem;
+  height: 19rem;
+  clip-path: ellipse(115% 100% at 50% 100%);
+  margin-bottom: -3.5rem;
+}
+@media (max-width: 1023px) {
+  .head-art:has(.mat-wall) {
+    height: 11rem;
   }
+}
+@media (min-width: 1024px) {
+  /* Pull the art up behind the breadcrumb so the whole band reads as one poster. */
+  .crumbs {
+    position: relative;
+    z-index: 2;
+    margin-bottom: -10rem;
+    padding-bottom: 0;
+    height: 10rem;
+    background: none;
+  }
+  .page-head {
+    padding-top: 11rem;
+    padding-bottom: 5rem;
+  }
+  .page-head.has-art {
+    min-height: 36rem;
+  }
+  .head-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 47%;
+    height: auto;
+    margin: 0;
+    clip-path: ellipse(100% 125% at 100% 42%);
+  }
+}
+
+}
+
+/* ---- Cards ---- */
+@utility card {
+  background: #fff;
+  border: 2px solid var(--color-line);
 }
 @utility card-hover {
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    transform 0.2s;
+    border-color 0.18s,
+    transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.3);
   &:hover {
-    border-color: rgb(0 87 184 / 0.35);
-    box-shadow:
-      0 1px 2px rgb(15 23 42 / 0.04),
-      0 18px 40px -18px rgb(0 87 184 / 0.45);
-    transform: translateY(-2px);
+    border-color: var(--color-blue);
+    transform: translateY(-4px);
   }
 }
-/* Gradient count badge (white text stays above 4.5:1 across it). */
 @utility badge-grad {
-  background-image: linear-gradient(135deg, var(--color-blue) 0%, #1270d6 100%);
-  color: #ffffff;
+  background: var(--color-yellow);
+  color: var(--color-navy);
 }
-/* Soft blue panel for feature sections. */
 @utility panel-grad {
-  background-image: linear-gradient(135deg, #f8fafc 0%, #eef4fd 60%, #e3edfb 100%);
+  background: var(--color-canvas);
+}
+
+@layer components {
+/* ---- Beermats ---- */
+.mat {
+  display: block;
+  flex: none;
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.group:hover .mat,
+li:hover > .mat {
+  transform: rotate(-12deg) scale(1.05);
+}
+.flip {
+  perspective: 1400px;
+}
+.flip-in {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(0.25, 0.9, 0.3, 1.12);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* ---- Buttons and chips ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.btn-sm {
+  min-height: 2.5rem;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+}
+.btn-blue {
+  background: var(--color-blue);
+  color: #fff;
+  &:hover {
+    background: var(--color-navy);
+  }
+}
+.btn-yellow {
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  &:hover {
+    background: #ffdc7a;
+  }
+}
+.btn-line {
+  border-color: var(--color-line);
+  background: #fff;
+  color: var(--color-navy);
+  &:hover {
+    border-color: var(--color-blue);
+  }
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.05rem;
+  border-radius: 99px;
+  border: 2px solid var(--color-navy);
+  background: transparent;
+  color: var(--color-navy);
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover {
+    background: #fff;
+  }
+  &[aria-pressed='true'],
+  &[aria-selected='true'] {
+    background: var(--color-navy);
+    color: #fff;
+  }
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.25rem;
+  padding-inline: 1.1rem;
+  border: 2px solid var(--color-line);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-navy);
+  font-weight: 600;
+  &:focus-within {
+    border-color: var(--color-blue);
+  }
+  & input,
+  & select {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: none;
+    font-size: 1rem;
+  }
+  & input::placeholder {
+    color: var(--color-muted);
+  }
+}
+
+/* Add to crawl: a plus that becomes a tick */
+.crawl-btn {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99px;
+  background: var(--color-canvas);
+  color: var(--color-navy);
+  font-weight: 700;
+  transition: background 0.15s;
+  &.crawl-wide {
+    width: auto;
+    height: 3.05rem;
+    padding-inline: 1.25rem;
+  }
+  & i {
+    position: relative;
+    width: 1.05rem;
+    height: 1.05rem;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.25s;
+    }
+    &::before {
+      inset: calc(50% - 1.5px) 0;
+    }
+    &::after {
+      inset: 0 calc(50% - 1.5px);
+    }
+  }
+  &:hover {
+    background: var(--color-yellow);
+  }
+  &[aria-pressed='true'] {
+    background: var(--color-blue);
+    color: #fff;
+    & i::before {
+      transform: translate(-0.26rem, 0.14rem) rotate(45deg) scaleX(0.5);
+    }
+    & i::after {
+      transform: translate(0.14rem, -0.02rem) rotate(40deg) scaleY(0.95);
+    }
+  }
+}
+
+/* Live opening status */
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.6em;
+  font-weight: 600;
+  color: var(--color-muted);
+  &::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 99px;
+    border: 2px solid currentColor;
+  }
+  &:not([data-state])::before {
+    visibility: hidden;
+  }
+  &[data-state='open'] {
+    color: #0b6b3a;
+    &::before {
+      background: #1fa35c;
+      border-color: #1fa35c;
+    }
+  }
+  &[data-state='soon'] {
+    color: #8a4b00;
+    &::before {
+      background: var(--color-yellow);
+      border-color: #d99300;
+    }
+  }
+}
+tr[data-today] {
+  background: var(--color-canvas);
+  font-weight: 700;
+}
+
+/* ---- Dialogs ---- */
+dialog {
+  color: var(--color-ink);
+  &::backdrop {
+    background: rgb(11 31 58 / 0.55);
+  }
+}
+.pop {
+  width: min(42rem, 100% - 1.5rem);
+  margin: 5.5rem auto auto;
+  border-radius: 1.75rem;
+  background: #fff;
+  overflow: hidden;
+}
+.sheet {
+  width: min(30rem, 100%);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  background: #fff;
+  overflow-y: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pop[open] {
+    animation: drop 0.22s ease-out;
+  }
+  .sheet[open] {
+    animation: slide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- The seafront ---- */
+.seafront {
+  --s1: #0a57b4;
+  --s2: #2c84da;
+  --s3: #bfe4fb;
+  --w1: #2f8bcf;
+  --w2: #0057b8;
+  --lit: 0;
+  --stars: 0;
+  --day: 1;
+  --glow: 0;
+  --birds: 0;
+  --sunx: 700px;
+  --alt: 30;
+  --head: #fff;
+  --focus: #fff;
+  /* Pier paint, shaded towards night */
+  --p1: color-mix(in srgb, #fff calc(var(--day) * 100%), #2b3566);
+  --p2: color-mix(in srgb, #a9c3df calc(var(--day) * 100%), #171f49);
+  --p3: color-mix(in srgb, #3c6fa8 calc(var(--day) * 100%), #1d2656);
+  --coral: color-mix(in srgb, #ee5a3c calc(var(--day) * 100%), #6a2f56);
+  --iron: color-mix(in srgb, #3b4f6e calc(var(--day) * 100%), #0b1030);
+  position: relative;
+  overflow: hidden;
+  min-height: min(56rem, 100svh);
+  padding: 7.5rem 0 13rem;
+  background: linear-gradient(var(--s1), var(--s2) 74%, var(--s3) 90%);
+}
+.scene {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 21rem;
+}
+.sun {
+  transform: translate(var(--sunx), calc(392px - var(--alt) * var(--rise, 1.9px)));
+}
+.path {
+  transform: translateX(var(--sunx));
+}
+@media (min-width: 1024px) {
+  .seafront {
+    --rise: 6.2px;
+    padding: 8.5rem 0 15rem;
+    background: linear-gradient(var(--s1), var(--s2) 64%, var(--s3) 86%);
+  }
+  .scene {
+    height: min(38rem, 68%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waves path {
+    animation: swell 9s ease-in-out infinite alternate;
+  }
+  .waves path:nth-child(2) {
+    animation-duration: 7s;
+    animation-direction: alternate-reverse;
+  }
+  .waves path:nth-child(3) {
+    animation-duration: 6s;
+  }
+  .gull {
+    animation: bob 5s ease-in-out infinite alternate;
+  }
+  .cloud {
+    animation: drift 60s linear infinite alternate;
+  }
+}
+@keyframes swell {
+  to {
+    transform: translate(-120px, 4px);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translate(18px, -12px) rotate(4deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-90px);
+  }
+}
+.sundial input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 0.55);
+  }
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 0.55);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-top: -0.87rem;
+    border-radius: 99px;
+    background: #ffd34d;
+    border: 5px solid #fff1b8;
+  }
+  &::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 99px;
+    background: #ffd34d;
+    border: 5px solid #fff1b8;
+  }
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Set from 1 January by the script in layout.tsx. */
+[data-xmas='over'] #christmas-home {
+  display: none;
 }

@@ -7,9 +7,9 @@ import { monthYear } from '@/lib/data';
 // guide; facility details come from each pub's own website and are dated, not "reviewed in person".
 export function Byline({ checked, label }: { checked: string; /** Replaces "Details checked <Month Year>". */ label?: string }) {
   return (
-    <div className="mb-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-line py-4 text-sm">
+    <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-3">
       <div className="flex items-center gap-3">
-        <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={40} height={40} alt="Dean James" loading="lazy" className="h-10 w-10 rounded-full object-cover ring-2 ring-white" />
+        <img src={EDITOR.imageSmall} srcSet={`${EDITOR.imageSmall} 1x, ${EDITOR.image} 2x`} width={56} height={56} alt="Dean James" loading="lazy" className="h-14 w-14 rounded-full object-cover" />
         <p className="leading-tight">
           <span className="text-muted">Compiled by </span>
           <Link href="/about#dean-james" rel="author" className="font-semibold text-navy hover:text-blue">
@@ -32,22 +32,22 @@ export function Byline({ checked, label }: { checked: string; /** Replaces "Deta
 /** Short "meet the editor" card for the home page. */
 export function EditorCard() {
   return (
-    <section aria-labelledby="meet-editor" className="card mt-24 grid items-center gap-6 rounded-3xl p-6 sm:grid-cols-[auto_1fr] sm:p-8">
+    <section aria-labelledby="meet-editor" className="mt-24 grid grid-cols-1 items-center gap-8 sm:grid-cols-[auto_minmax(0,1fr)] lg:gap-14">
       <img
         src={EDITOR.image}
-        width={112}
-        height={112}
+        width={224}
+        height={224}
         alt={`${EDITOR.name}, ${EDITOR.role.toLowerCase()} of Brighton Beer Guide`}
         loading="lazy"
-        className="h-24 w-24 rounded-full object-cover ring-4 ring-white sm:h-28 sm:w-28"
+        className="h-40 w-40 rounded-full border-8 border-yellow object-cover sm:h-56 sm:w-56"
       />
       <div>
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue">Meet the editor</p>
-        <h2 id="meet-editor" className="text-2xl font-bold">
+        <p className="mb-1 font-semibold text-blue">Meet the editor</p>
+        <h2 id="meet-editor" className="text-4xl leading-[1.05] sm:text-5xl">
           {EDITOR.name}
         </h2>
-        <p className="mt-2 max-w-2xl text-muted">{EDITOR.shortBio}</p>
-        <Link href="/about" className="mt-3 inline-block font-semibold text-blue hover:underline">
+        <p className="mt-3 max-w-2xl text-xl leading-relaxed">{EDITOR.shortBio}</p>
+        <Link href="/about" className="btn btn-line mt-5">
           Read Dean&apos;s story
         </Link>
       </div>

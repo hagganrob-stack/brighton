@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { guideMenu, GUIDES } from '@/lib/guides';
-import { lastChecked, pubs } from '@/lib/data';
+import { guideMenu, guidePath, GUIDES } from '@/lib/guides';
+import { lastChecked, pubs, rank } from '@/lib/data';
 import { meta } from '@/lib/seo';
-import { CHRISTMAS_PAGES } from '@/lib/christmas';
+import { CHRISTMAS_PAGES, HUB_PATH } from '@/lib/christmas';
 import { itemListSchema } from '@/lib/schema';
 import { webPageSchema } from '@/lib/author';
-import { Breadcrumbs, JsonLd, PageHeader, SectionHeading } from '@/components/ui';
+import { SpokeCards } from '@/components/ChristmasPage';
+import { Breadcrumbs, JsonLd, MatStack, MatWall, PageHeader, SectionHeading } from '@/components/ui';
 
 const PATH = '/guides';
 const TITLE = 'Brighton Pub Guides';
@@ -18,6 +18,9 @@ export function generateMetadata() {
     `Every Brighton Beer Guide in one place: ${GUIDES.length} guides to pubs in Brighton & Hove by area, food, drink and things to do, built from ${pubs.length} pubs.`,
   );
 }
+
+/** The top-ranked pubs in a guide, for its stack of mats. */
+const topOf = (href: string) => GUIDES.find((g) => guidePath(g.slug) === href)?.list.slice(0, 4) ?? [];
 
 export default function GuidesPage() {
   const groups = guideMenu();
@@ -34,24 +37,25 @@ export default function GuidesPage() {
       <PageHeader
         kicker={`${all.length} guides`}
         title={TITLE}
+        art={<MatWall pubs={rank(pubs).slice(20, 40)} />}
         intro={<p>Every guide on the site, grouped by where you are, what you want to eat or drink, and what you want to do. Each one lists only pubs whose details we could confirm.</p>}
       />
       {groups.map((g) => {
         const id = g.heading.toLowerCase().replace(/\W+/g, '-');
         return (
-          <section key={g.heading} aria-labelledby={id} className="mb-14">
+          <section key={g.heading} aria-labelledby={id} className="mb-20">
             <SectionHeading id={id} eyebrow={`${g.items.length} guides`}>
               {g.heading}
             </SectionHeading>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((i) => (
                 <li key={i.href}>
-                  <Link href={i.href} className="card card-hover flex h-full flex-col rounded-2xl p-5">
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="font-display text-lg font-bold leading-snug text-navy">{i.label}</span>
-                      <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-blue" />
+                  <Link href={i.href} className="card card-hover group flex h-full flex-col justify-between gap-7 rounded-[2rem] p-6">
+                    <MatStack pubs={topOf(i.href)} />
+                    <span>
+                      <span className="block font-display text-2xl leading-tight text-navy group-hover:text-blue">{i.label}</span>
+                      <span className="mt-2 block">{i.blurb}</span>
                     </span>
-                    <span className="mt-2 text-sm text-muted">{i.blurb}</span>
                   </Link>
                 </li>
               ))}
@@ -59,23 +63,18 @@ export default function GuidesPage() {
           </section>
         );
       })}
-      <section aria-labelledby="christmas" className="mb-14">
-        <SectionHeading id="christmas" eyebrow="Seasonal">
+      <section aria-labelledby="christmas">
+        <SectionHeading
+          id="christmas"
+          action={
+            <Link href={HUB_PATH} className="btn btn-line">
+              {CHRISTMAS_PAGES.find((p) => p.path === HUB_PATH)!.h1.replace(/:.*/, '')}
+            </Link>
+          }
+        >
           Christmas
         </SectionHeading>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CHRISTMAS_PAGES.map((p) => (
-            <li key={p.path}>
-              <Link href={p.path} className="card card-hover flex h-full flex-col rounded-2xl p-5">
-                <span className="flex items-start justify-between gap-3">
-                  <span className="font-display text-lg font-bold leading-snug text-navy">{p.h1.replace(/:.*/, '')}</span>
-                  <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-blue" />
-                </span>
-                <span className="mt-2 text-sm text-muted">{p.card || p.description}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SpokeCards />
       </section>
     </>
   );

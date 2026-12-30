@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { type Roundup, type Area, ROUNDUPS, areas, pubsWith, MIN_COMBO, monthYear, lastChecked, pubs, roundupPath, areaPath } from '@/lib/data';
+import { type Roundup, type Area, ROUNDUPS, areas, pubsWith, MIN_COMBO, monthYear, lastChecked, roundupPath, areaPath } from '@/lib/data';
 import { itemListSchema, type Crumb } from '@/lib/schema';
 import { Byline } from './Byline';
 import { webPageSchema } from '@/lib/author';
-import { Breadcrumbs, FEATURE_ICON, Hero, hasHero, JsonLd, LinkPills, PageHeader, PubGrid, SectionHeading } from './ui';
+import { Breadcrumbs, FEATURE_ICON, Hero, hasHero, JsonLd, LinkPills, NextUp, PageHeader, PubGrid, SectionHeading } from './ui';
 
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -64,23 +64,20 @@ export function RoundupPage({ roundup, area }: { roundup: Roundup; area?: Area }
       <Byline checked={lastChecked} />
 
       {roundup.key === 'pubQuiz' && (
-        <section aria-labelledby="quiz-days" className="mb-14">
+        <section aria-labelledby="quiz-days" className="mb-20">
           <SectionHeading id="quiz-days" eyebrow="Where the website names the night">
             Quiz nights by day
           </SectionHeading>
-          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {WEEK.map((d) => {
               const on = list.filter((p) => p.features.pubQuiz.days?.includes(d));
               if (!on.length) return null;
               return (
-                <div key={d} className="rounded-2xl card p-4">
-                  <dt className="flex items-center justify-between font-display text-lg font-bold text-navy">
-                    {d}
-                    <span className="badge-grad rounded-full px-2 py-0.5 text-xs font-bold">{on.length}</span>
-                  </dt>
-                  <dd className="mt-2 space-y-1 text-sm">
+                <div key={d}>
+                  <dt className="border-b-2 border-yellow pb-2 font-display text-2xl text-navy">{d}</dt>
+                  <dd className="mt-2">
                     {on.map((p) => (
-                      <Link key={p.slug} href={`/pubs/${p.slug}`} prefetch={false} className="block font-medium text-blue hover:underline">
+                      <Link key={p.slug} href={`/pubs/${p.slug}`} prefetch={false} className="block py-1 font-semibold text-blue hover:underline">
                         {p.name}
                       </Link>
                     ))}
@@ -92,7 +89,7 @@ export function RoundupPage({ roundup, area }: { roundup: Roundup; area?: Area }
         </section>
       )}
 
-      <section aria-labelledby="ranked" className="mb-14">
+      <section aria-labelledby="ranked">
         <SectionHeading id="ranked" eyebrow="Ranked by Google rating">
           {area ? `${list.length} pubs in ${area.name}` : `All ${list.length} pubs, ranked`}
         </SectionHeading>
@@ -100,20 +97,15 @@ export function RoundupPage({ roundup, area }: { roundup: Roundup; area?: Area }
       </section>
 
       {areaLinks.length > 0 && (
-        <section aria-labelledby="by-area" className="mb-10">
-          <SectionHeading id="by-area" eyebrow="Narrow it down">
+        <section aria-labelledby="by-area" className="mt-20">
+          <SectionHeading id="by-area">
             {roundup.label} by area
           </SectionHeading>
           <LinkPills label={`${roundup.label} by area`} links={areaLinks} />
         </section>
       )}
 
-      <section aria-labelledby="more">
-        <SectionHeading id="more" eyebrow={`Out of ${pubs.length} pubs in this guide`}>
-          More guides
-        </SectionHeading>
-        <LinkPills label="Other feature guides" links={otherRoundups} />
-      </section>
+      <NextUp id="more" title="More guides" links={otherRoundups.map((l) => ({ href: l.href, label: l.text }))} />
     </>
   );
 }

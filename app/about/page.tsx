@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { pubs, areas, monthYear, lastChecked, FEATURE_LABELS, FEATURE_ORDER } from '@/lib/data';
 import { meta } from '@/lib/seo';
 import { EDITOR, entityGraph, webPageSchema } from '@/lib/author';
-import { Breadcrumbs, Eyebrow, Hero, JsonLd } from '@/components/ui';
+import { Breadcrumbs, Hero, JsonLd } from '@/components/ui';
 
 export const metadata = meta(
   '/about',
@@ -12,17 +12,17 @@ export const metadata = meta(
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="mb-4 text-3xl font-bold leading-[1.1]">
+    <section aria-labelledby={id} className="mt-20 grid grid-cols-1 gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+      <h2 id={id} className="text-3xl leading-[1.08] sm:text-[2.6rem]">
         {title}
       </h2>
-      <div className="prose-pub space-y-4 text-lg leading-relaxed text-ink [&_a]:font-medium [&_a]:text-blue [&_a:hover]:underline">{children}</div>
+      <div className="prose-pub max-w-[44rem] space-y-4 text-[1.2rem] leading-[1.7] [&_a]:font-semibold [&_a]:text-blue [&_a:hover]:underline">{children}</div>
     </section>
   );
 }
 
 function Callout({ children }: { children: React.ReactNode }) {
-  return <p className="card rounded-2xl p-6 font-display text-xl font-bold leading-snug text-navy sm:text-2xl">{children}</p>;
+  return <p className="py-3 font-display text-3xl leading-tight text-blue sm:text-4xl">{children}</p>;
 }
 
 export default function About() {
@@ -37,8 +37,8 @@ export default function About() {
         <p>Some people collect stamps. Others collect trainers. Dean James collects good pubs.</p>
       </Hero>
 
-      <article className="max-w-3xl">
-        <div className="prose-pub space-y-4 text-lg leading-relaxed text-ink">
+      <article>
+        <div className="prose-pub max-w-[50rem] space-y-5 text-xl leading-[1.65] sm:text-2xl sm:leading-[1.55]">
           <p>
             A lifelong lover of proper beer, good food and the beautiful game, Dean is the sort of bloke who believes that most of life&apos;s
             best moments happen down the pub. Preferably with a decent pint in hand.
@@ -114,23 +114,23 @@ export default function About() {
             And if you happen to spot a big bearded bloke in a Brighton shirt, tucking into a Sunday roast with a pint on the go, there&apos;s a
             fair chance you&apos;ve found Dean.
           </p>
-          <p className="font-display text-2xl font-bold text-navy">Mine&apos;s a pint. Cheers!</p>
+          <p className="font-display text-3xl text-navy">Mine&apos;s a pint. Cheers!</p>
         </Section>
       </article>
 
       {/* Methodology: the transparency half of E-E-A-T, linked from every byline. */}
-      <section id="how-we-check" aria-labelledby="how-heading" className="mt-24 scroll-mt-28">
-        <Eyebrow>How the guide works</Eyebrow>
-        <h2 id="how-heading" className="mb-3 text-3xl font-bold sm:text-4xl">
+      <section id="how-we-check" aria-labelledby="how-heading" className="bleed -mb-24 mt-24 scroll-mt-24 bg-canvas pb-36 pt-20">
+        <div className="wrap">
+        <h2 id="how-heading" className="text-4xl leading-[1.05] sm:text-6xl">
           How we check pubs
         </h2>
-        <p className="mb-8 max-w-2xl text-lg text-muted">
+        <p className="mb-12 mt-4 max-w-2xl text-xl">
           An independent, non-commercial guide to {pubs.length} pubs and bars. No pub has paid to be included, and there are no ads or
           affiliate links.
         </p>
-        <div className="prose-pub grid gap-5 text-[1.05rem] md:grid-cols-2 [&_a]:font-semibold [&_a]:text-blue">
-          <section className="card rounded-3xl p-6 sm:p-8" aria-labelledby="sources">
-            <h3 id="sources" className="mb-3 text-2xl font-bold">Where the information comes from</h3>
+        <div className="prose-pub grid grid-cols-1 gap-x-14 gap-y-12 md:grid-cols-2 [&_a]:font-semibold [&_a]:text-blue">
+          <section aria-labelledby="sources">
+            <h3 id="sources" className="mb-3 text-2xl">Where the information comes from</h3>
             <p>
               Names, addresses, phone numbers, opening hours and ratings come from each venue&apos;s public Google Maps listing, across{' '}
               {areas.length} areas: {areas.map((a) => a.name).join(', ')}. Each pub is assigned to the area it&apos;s closest to.
@@ -142,30 +142,32 @@ export default function About() {
             </p>
             <p>We track: {FEATURE_ORDER.map((k) => FEATURE_LABELS[k].toLowerCase()).join(', ')}.</p>
           </section>
-          <section className="card rounded-3xl p-6 sm:p-8" aria-labelledby="descriptions">
-            <h3 id="descriptions" className="mb-3 text-2xl font-bold">How descriptions are written</h3>
+          <section aria-labelledby="descriptions">
+            <h3 id="descriptions" className="mb-3 text-2xl">How descriptions are written</h3>
             <p>
               Each pub description is built only from the facts above: location, rating, opening hours, confirmed facilities and the nearest
               pubs in the guide. We don&apos;t copy text from pub websites or reviews, and we don&apos;t add details we haven&apos;t checked.
             </p>
           </section>
-          <section className="card rounded-3xl p-6 sm:p-8" aria-labelledby="ranking">
-            <h3 id="ranking" className="mb-3 text-2xl font-bold">How pubs are ranked</h3>
+          <section aria-labelledby="ranking">
+            <h3 id="ranking" className="mb-3 text-2xl">How pubs are ranked</h3>
             <p>
               Lists are ordered by Google rating, weighted by number of reviews. That stops a 5.0 from a handful of reviews outranking a 4.6
               from hundreds. Area and feature pages only exist where at least three pubs qualify.
             </p>
           </section>
-          <section className="card rounded-3xl p-6 sm:p-8" aria-labelledby="freshness">
-            <h3 id="freshness" className="mb-3 text-2xl font-bold">Keeping it up to date</h3>
+          <section aria-labelledby="freshness">
+            <h3 id="freshness" className="mb-3 text-2xl">Keeping it up to date</h3>
             <p>
               Details were last checked in {monthYear(lastChecked)}, and every pub page shows when its own details were checked. Pubs change
               their hours and events often, so please check with the pub before you travel.
             </p>
             <p>
-              Maps are from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. No photos are taken from Google.
+              Maps are from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. No photos are taken from Google. The beermats are our
+              own artwork, drawn for this guide: they aren&apos;t the pubs&apos; logos.
             </p>
           </section>
+        </div>
         </div>
       </section>
     </>

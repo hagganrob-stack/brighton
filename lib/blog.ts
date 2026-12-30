@@ -4,6 +4,7 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { abs, SITE_NAME } from './seo';
 import { EDITOR } from './author';
+import { getPub, type Pub } from './data';
 
 export type Faq = { q: string; a: string };
 export type PostMeta = {
@@ -78,6 +79,10 @@ export function getPosts(): Post[] {
   return cache;
 }
 export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug);
+
+/** The pubs a post writes up, in order. */
+export const postPubs = (p: Post): Pub[] =>
+  [...p.body.matchAll(/<Pub slug="([^"]+)"/g)].map((m) => getPub(m[1])).filter((x): x is Pub => !!x);
 
 export function longDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });

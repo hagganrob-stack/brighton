@@ -239,3 +239,10 @@ function metresBetween(a: { lat: number; lng: number }, b: { lat: number; lng: n
 export function nearestStation(p: Pub) {
   return STATIONS.map((s) => ({ ...s, m: metresBetween(p, s) })).sort((a, b) => a.m - b.m)[0];
 }
+
+/** Where each area's name sits on the map: the middle of its pubs. */
+export const areaPoints = () =>
+  areas.map((a) => {
+    const l = pubsInArea(a.slug);
+    return { s: a.slug, n: a.name, y: l.reduce((t, p) => t + p.lat, 0) / l.length, x: l.reduce((t, p) => t + p.lng, 0) / l.length };
+  });

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Beer, CalendarCheck, Check, Clock, ExternalLink, Globe, MapPin, Minus, Navigation, Phone, Star, X } from 'lucide-react';
+import { Beer, CalendarCheck, Check, ExternalLink, Globe, MapPin, Navigation, Phone, Star, X } from 'lucide-react';
 import {
   allPubs,
   getPub,
@@ -20,8 +20,9 @@ import {
 import { DAYS, displayHours } from '@/lib/hours';
 import { meta, pubTitle, pubDescription } from '@/lib/seo';
 import { pubSchema } from '@/lib/schema';
-import { Breadcrumbs, FEATURE_ICON, JsonLd, OsmMap, PageHeader, PubCard, SectionHeading } from '@/components/ui';
-import { CityMap } from '@/components/CityMap';
+import { Breadcrumbs, CrawlToggle, FEATURE_ICON, OpenNow, JsonLd, OsmMap, PageHeader, PubCard, SectionHeading } from '@/components/ui';
+import { Mat } from '@/components/Mat';
+import { canMap, LocalMap } from '@/components/LocalMap';
 import { Byline } from '@/components/Byline';
 import { webPageSchema } from '@/lib/author';
 import { abs } from '@/lib/seo';
@@ -42,24 +43,20 @@ export async function generateMetadata({ params }: Props) {
 
 const ROUNDUP_BY_KEY = Object.fromEntries(ROUNDUPS.map((r) => [r.key, r])) as Partial<Record<FeatureKey, (typeof ROUNDUPS)[number]>>;
 
+/** A facility the pub's own website settles, one way or the other. */
 function FeatureTile({ k, pub }: { k: FeatureKey; pub: Pub }) {
   const f = pub.features[k];
   const roundup = ROUNDUP_BY_KEY[k];
   const label = FEATURE_LABELS[k];
   const Icon = FEATURE_ICON[k];
   const yes = f.value === 'yes';
-  const no = f.value === 'no';
   return (
-    <li
-      className={`relative flex items-start gap-3 rounded-2xl border p-4 transition ${
-        yes ? 'border-blue/30 bg-blue-soft/40' : 'border-line bg-paper'
-      }`}
-    >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${yes ? 'bg-blue text-white' : 'bg-canvas text-muted'}`}>
-        <Icon aria-hidden="true" className="h-5 w-5" />
+    <li className={`flex items-center gap-4 rounded-3xl p-4 ${yes ? 'bg-canvas' : 'border-2 border-line'}`}>
+      <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${yes ? 'bg-yellow text-navy' : 'bg-blue-soft text-muted'}`}>
+        <Icon aria-hidden="true" className="h-6 w-6" />
       </span>
-      <div className="min-w-0 flex-1">
-        <p className={`font-semibold ${yes ? 'text-navy' : 'text-muted'}`}>
+      <div className="min-w-0 flex-1 leading-snug">
+        <p className="text-lg font-bold text-navy">
           {yes && roundup ? (
             <Link href={hasCombo(roundup.slug, pub.area) ? `/best/${roundup.slug}/${pub.area}` : roundupPath(roundup.slug)} className="hover:text-blue hover:underline">
               {label}
@@ -68,23 +65,19 @@ function FeatureTile({ k, pub }: { k: FeatureKey; pub: Pub }) {
             label
           )}
         </p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm">
+        <p className="flex flex-wrap items-center gap-x-2">
           {yes ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-blue">
-              <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3} /> Yes
-              {k === 'pubQuiz' && f.days?.length ? <span className="font-normal text-muted">· {f.days.join(', ')}</span> : null}
+            <span className="inline-flex items-center gap-1">
+              <Check aria-hidden="true" className="h-4 w-4 text-blue" strokeWidth={3} /> Yes
+              {k === 'pubQuiz' && f.days?.length ? `, ${f.days.join(', ')}` : null}
             </span>
-          ) : no ? (
+          ) : (
             <span className="inline-flex items-center gap-1 font-semibold text-negative">
               <X aria-hidden="true" className="h-4 w-4" strokeWidth={3} /> No
             </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 text-muted">
-              <Minus aria-hidden="true" className="h-4 w-4" /> Not stated
-            </span>
           )}
-          {f.value !== 'unknown' && f.evidence?.url && (
-            <a href={f.evidence.url} rel="noopener" className="text-xs text-muted underline hover:text-blue" aria-label={`Source for ${label.toLowerCase()}`}>
+          {f.evidence?.url && (
+            <a href={f.evidence.url} rel="noopener" className="text-sm text-muted underline underline-offset-2 hover:text-blue" aria-label={`Source for ${label.toLowerCase()}`}>
               source
             </a>
           )}
@@ -97,13 +90,13 @@ function FeatureTile({ k, pub }: { k: FeatureKey; pub: Pub }) {
 function DetailRow({ icon: Icon, label, children }: { icon: typeof Phone; label: string; children: React.ReactNode }) {
   return (
     <div className="relative min-h-9 pl-12">
-      <dt className="text-xs font-bold uppercase tracking-wider text-muted">
-        <span className="absolute left-0 top-0 grid h-9 w-9 place-items-center rounded-xl bg-blue-soft text-blue" aria-hidden="true">
+      <dt className="text-sm leading-tight text-muted">
+        <span className="absolute left-0 top-0.5 grid h-9 w-9 place-items-center rounded-full bg-blue-soft text-blue" aria-hidden="true">
           <Icon className="h-4 w-4" />
         </span>
         {label}
       </dt>
-      <dd className="min-w-0 text-sm text-ink">{children}</dd>
+      <dd className="min-w-0 leading-snug text-ink">{children}</dd>
     </div>
   );
 }
@@ -119,6 +112,9 @@ export default async function PubPage({ params }: Props) {
   const there = gettingThere(pub);
   const faqs = pubFaqs(pub);
   const yes = FEATURE_ORDER.filter((k) => pub.features[k].value === 'yes');
+  const no = FEATURE_ORDER.filter((k) => pub.features[k].value === 'no');
+  const unknown = FEATURE_ORDER.filter((k) => pub.features[k].value !== 'yes' && pub.features[k].value !== 'no');
+  const map = canMap(pub);
   const website = pub.website ? pub.website.split('?')[0] : null;
   const websiteHost = website ? new URL(website).hostname.replace(/^www\./, '') : null;
 
@@ -145,23 +141,41 @@ export default async function PubPage({ params }: Props) {
         title={displayName(pub)}
         icon={Beer}
         stats={stats}
-        art={downs ? undefined : <CityMap id="pub-map" eager highlightPub={pub} className="w-full" />}
+        art={
+          <>
+            {map ? <LocalMap pub={pub} metres={780} aspect={1.05} className="absolute! inset-0" /> : <span className="absolute inset-0 bg-blue-deep" />}
+            <Mat slug={pub.slug} name={pub.name} ring className={`absolute rotate-[-8deg] ${map ? 'bottom-4 right-4 w-32 sm:w-40 lg:bottom-16 lg:right-14 lg:w-56' : 'inset-0 m-auto w-60 lg:w-88'}`} />
+          </>
+        }
         intro={
-          <p className="flex items-start gap-1.5">
-            <MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
-            <span>
-              {street}, {town} {postcode}
-            </span>
-          </p>
+          <>
+            <p className="flex items-start gap-1.5 text-xl">
+              <MapPin aria-hidden="true" className="mt-1.5 h-5 w-5 shrink-0" />
+              <span>
+                {street}, {town} {postcode}
+              </span>
+            </p>
+            <p>
+              <OpenNow pub={pub} className="rounded-full bg-white px-4 py-1.5" />
+            </p>
+          </>
+        }
+        actions={
+          <>
+            <a href={pub.googleMapsUrl} rel="noopener" className="btn btn-yellow">
+              <Navigation aria-hidden="true" className="h-4 w-4" /> Get directions
+            </a>
+            <CrawlToggle pub={pub} wide />
+          </>
         }
       />
       <Byline checked={pub.detailsCheckedAt} />
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
-        <div className="min-w-0 space-y-12">
-          <section aria-labelledby="about-pub" className="rounded-3xl card p-6 sm:p-8">
-            <h2 id="about-pub" className="mb-4 text-2xl font-bold text-navy">About {pub.name}</h2>
-            <div className="prose-pub text-[1.05rem] text-ink">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-16">
+        <div className="min-w-0 space-y-16">
+          <section aria-labelledby="about-pub">
+            <h2 id="about-pub" className="mb-4 text-3xl leading-[1.08] sm:text-[2.6rem]">About {pub.name}</h2>
+            <div className="prose-pub max-w-[42rem] text-lg">
               {pub.description.split('\n\n').map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -172,12 +186,19 @@ export default async function PubPage({ params }: Props) {
             <SectionHeading id="facilities" eyebrow="From the pub's own website">
               Facilities
             </SectionHeading>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {FEATURE_ORDER.map((k) => (
-                <FeatureTile key={k} k={k} pub={pub} />
-              ))}
-            </ul>
-            <p className="mt-3 text-sm text-muted">&ldquo;Not stated&rdquo; means we couldn&apos;t confirm it either way, so check with the pub.</p>
+            {yes.length + no.length > 0 ? (
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[...yes, ...no].map((k) => (
+                  <FeatureTile key={k} k={k} pub={pub} />
+                ))}
+              </ul>
+            ) : null}
+            {unknown.length > 0 && (
+              <p className="mt-4 text-muted">
+                <strong className="font-semibold text-navy">Not stated:</strong> {unknown.map((k) => FEATURE_LABELS[k].toLowerCase()).join(', ')}. That means we
+                couldn&apos;t confirm it either way, so check with the pub.
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="map">
@@ -191,7 +212,7 @@ export default async function PubPage({ params }: Props) {
             <SectionHeading id="getting-there" eyebrow={area}>
               Getting there
             </SectionHeading>
-            <div className="space-y-2 text-[1.05rem] text-ink">
+            <div className="max-w-[42rem] space-y-3 text-lg">
               {there.lines.map((l) => (
                 <p key={l}>{l}</p>
               ))}
@@ -222,11 +243,11 @@ export default async function PubPage({ params }: Props) {
             <SectionHeading id="pub-faq" eyebrow="FAQ">
               {pub.name}: questions
             </SectionHeading>
-            <div className="space-y-3">
+            <div className="max-w-[42rem]">
               {faqs.map((f) => (
-                <div key={f.q} className="card rounded-2xl p-5">
-                  <h3 className="text-lg font-bold">{f.q}</h3>
-                  <p className="mt-2 text-ink">{f.a}</p>
+                <div key={f.q} className="border-b-2 border-line py-5 first:pt-0 last:border-0">
+                  <h3 className="text-xl leading-snug">{f.q}</h3>
+                  <p className="mt-1.5">{f.a}</p>
                 </div>
               ))}
             </div>
@@ -234,8 +255,8 @@ export default async function PubPage({ params }: Props) {
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-          <section aria-labelledby="details" className="rounded-3xl card p-6">
-            <h2 id="details" className="mb-4 text-xl font-bold text-navy">Details</h2>
+          <section aria-labelledby="details" className="card rounded-3xl p-6">
+            <h2 id="details" className="mb-4 text-2xl">Details</h2>
             <dl className="space-y-4">
               <DetailRow icon={MapPin} label="Address">
                 {street}
@@ -260,38 +281,34 @@ export default async function PubPage({ params }: Props) {
                 </DetailRow>
               )}
             </dl>
-            <a
-              href={pub.googleMapsUrl}
-              rel="noopener"
-              className="mt-6 flex items-center justify-center gap-2 rounded-full bg-blue px-5 py-3 font-semibold text-white transition hover:bg-blue-deep"
-            >
-              <Navigation aria-hidden="true" className="h-4 w-4" /> Get directions
-            </a>
           </section>
 
-          <section aria-labelledby="hours" className="rounded-3xl card p-6">
-            <h2 id="hours" className="mb-4 flex items-center gap-2 text-xl font-bold text-navy">
-              <Clock aria-hidden="true" className="h-5 w-5 text-blue" /> Opening hours
+          <section aria-labelledby="hours" className="card rounded-3xl p-6">
+            <h2 id="hours" className="mb-1 text-2xl">
+              Opening hours
             </h2>
+            <p className="mb-2">
+              <OpenNow pub={pub} />
+            </p>
             {pub.openingHours ? (
-              <table className="w-full text-sm">
+              <table className="w-full">
                 <caption className="sr-only">Opening hours for {pub.name}</caption>
                 <tbody>
-                  {DAYS.map((d) => (
-                    <tr key={d} className="border-b border-navy/5 last:border-0">
-                      <th scope="row" className="py-2 text-left font-medium capitalize text-navy">{d}</th>
-                      <td className="py-2 text-right tabular-nums text-ink">{displayHours(pub.openingHours?.[d])}</td>
+                  {DAYS.map((d, i) => (
+                    <tr key={d} data-day={i} className="border-b border-line last:border-0" suppressHydrationWarning>
+                      <th scope="row" className="rounded-l-lg py-2 pl-2 text-left font-semibold capitalize text-navy">{d}</th>
+                      <td className="rounded-r-lg py-2 pr-2 text-right tabular-nums">{displayHours(pub.openingHours?.[d])}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             ) : (
-              <p className="text-sm">Opening hours aren&apos;t listed. Contact the pub before visiting.</p>
+              <p>Opening hours aren&apos;t listed. Contact the pub before visiting.</p>
             )}
-            <p className="mt-3 text-xs text-muted">From the pub&apos;s Google listing. Hours can change.</p>
+            <p className="mt-3 text-sm text-muted">From the pub&apos;s Google listing. Hours can change.</p>
           </section>
 
-          <p className="flex gap-3 rounded-3xl bg-blue-soft p-5 text-sm text-ink">
+          <p className="flex gap-3 rounded-3xl bg-canvas p-5 text-[0.95rem]">
             <CalendarCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-blue" />
             <span>
               <strong>Details last checked {monthYear(pub.detailsCheckedAt)}.</strong> Spotted something out of date?{' '}
@@ -302,19 +319,19 @@ export default async function PubPage({ params }: Props) {
       </div>
 
       {near.length > 0 && (
-        <section aria-labelledby="nearby" className="mt-16">
+        <section aria-labelledby="nearby" className="mt-24">
           <SectionHeading
             id="nearby"
             eyebrow="Within walking distance"
             action={
-              <Link href={areaPath(pub.area)} className="text-sm font-semibold text-blue hover:underline">
+              <Link href={areaPath(pub.area)} className="btn btn-line">
                 {downs ? 'South Downs pubs on the blog' : `All pubs in ${area}`}
               </Link>
             }
           >
             Pubs near {pub.name}
           </SectionHeading>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {near.map(({ pub: n, distanceM }) => (
               <li key={n.slug}>
                 <PubCard pub={n} distanceM={distanceM} />

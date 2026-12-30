@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { areas, pubsInArea, pubs, areaPath } from '@/lib/data';
 import { meta } from '@/lib/seo';
 import { itemListSchema } from '@/lib/schema';
+import { LocalMap } from '@/components/LocalMap';
 import { Breadcrumbs, Hero, JsonLd } from '@/components/ui';
 
 export const metadata = meta(
@@ -29,25 +29,27 @@ export default function AreasIndex() {
       >
         <p>From the Lanes to Rottingdean, pick a neighbourhood to see every pub in it, ranked.</p>
       </Hero>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {list.map(({ a, n }) => (
-          <li key={a.slug}>
-            <Link
-              href={areaPath(a.slug)}
-              className="group relative flex h-full flex-col overflow-hidden card card-hover rounded-3xl p-6"
-            >
-              <span className="flex items-start justify-between gap-3">
-                <h2 className="text-2xl font-bold text-navy group-hover:text-blue">{a.name}</h2>
-                <span className="badge-grad rounded-full px-2.5 py-1 text-sm font-bold">{n.length}</span>
-              </span>
-              <span className="mt-3 text-sm text-muted">Including {n.slice(0, 3).map((p) => p.name).join(', ')}.</span>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue">
-                See all {n.length} pubs <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
-              </span>
-            </Link>
+          <li key={a.slug} className="group relative">
+            <LocalMap pubs={n} aspect={1.6} plain className="aspect-[1.6] rounded-[2rem]" />
+            <h2 className="mt-4 flex items-baseline justify-between gap-3 text-3xl leading-tight">
+              <Link href={areaPath(a.slug)} className="after:absolute after:inset-0 group-hover:text-blue">
+                {a.name}
+              </Link>
+              <span className="font-sans text-lg font-semibold text-ink">{n.length} pubs</span>
+            </h2>
+            <p className="mt-1">Including {n.slice(0, 3).map((p) => p.name).join(', ')}.</p>
           </li>
         ))}
       </ul>
+      <p className="mt-10 text-sm text-muted">
+        Map data ©{' '}
+        <a href="https://www.openstreetmap.org/copyright" className="underline">
+          OpenStreetMap
+        </a>{' '}
+        contributors
+      </p>
     </>
   );
 }
