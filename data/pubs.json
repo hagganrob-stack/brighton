@@ -22863,8 +22863,11 @@
         "evidence": null
       },
       "brewery": {
-        "value": "unknown",
-        "evidence": null
+        "value": "yes",
+        "evidence": {
+          "url": "https://www.urchinpub.co.uk/",
+          "quote": "We're keeping the dockyard spirit alive by serving you simple, fresh shellfish, hand crafted beer from our onsite brewery and carefully selected wine in a relaxed environment, any day of the week."
+        }
       }
     },
     "featuresSource": "own website (1 page)",

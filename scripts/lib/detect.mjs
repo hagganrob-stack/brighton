@@ -72,7 +72,7 @@ export const FEATURES = {
   },
   brewery: {
     label: 'Brews on site',
-    yes: /\b(our (own )?(on[- ]site )?(micro)?brewery|brewed (here |on[- ]site|in[- ]house)|brew (our own|on[- ]site|in[- ]house)|on[- ]site (micro)?brewery|in[- ]house (micro)?brewery|brewery tap)\b/i,
+    yes: /\b(our (own )?(on[- ]?site )?(micro)?brewery|brewed (here |on[- ]?site|in[- ]house)|brew (our own|on[- ]?site|in[- ]house)|on[- ]?site (micro)?brewery|in[- ]house (micro)?brewery|brewery tap)\b/i,
     no: /\b(we (do not|don'?t) brew)\b/i,
   },
 };
